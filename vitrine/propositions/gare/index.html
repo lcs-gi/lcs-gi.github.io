@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Ludi Cogito Studio · Proposal C, Departures">Ludi Cogito Studio · Proposition C, Départs</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<style>
+:root{
+  color-scheme:light;
+  --poster:#FFD400;
+  --ink:#111111;
+  --board:#0E2A47;
+  --board-2:#143656;
+  --row-line:#24496E;
+  --cell:#1B1F24;
+  --amber:#FFB81C;
+  --white:#F4F6F8;
+  --enamel:#FFFFFF;
+  --navy-text:#0E2A47;
+  --muted-on-board:#AFC3D6;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Barlow",system-ui,sans-serif;background:var(--poster);color:var(--ink);font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--board);color:var(--amber)}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.board :focus-visible{outline-color:var(--amber)}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.cond{font-family:"Barlow Condensed",sans-serif}
+
+/* Panneau de gare */
+.sign{background:var(--enamel);border-bottom:6px solid var(--board)}
+.sign .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy-text);font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:24px;letter-spacing:.01em}
+.brand-mark{width:36px;height:36px;border-radius:8px;background:var(--board);display:grid;place-items:center;flex:none}
+.brand-mark svg{width:22px;height:22px}
+.sign nav{display:flex;gap:2px;margin-left:auto}
+.sign nav a{text-decoration:none;color:var(--navy-text);font-weight:500;font-size:16px;padding:8px 12px;border-radius:6px}
+.sign nav a:hover{background:#E8EDF2}
+.lang{font:700 15px "Barlow",sans-serif;background:var(--board);color:#fff;border:0;border-radius:6px;height:38px;min-width:46px;cursor:pointer}
+
+/* Affiche */
+.hero{padding:44px 0 72px}
+.hero-top{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:28px}
+h1{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(38px,5vw,68px);line-height:.95;letter-spacing:-.01em;max-width:24ch;text-wrap:balance}
+.clock{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:44px;line-height:1;font-variant-numeric:tabular-nums;border:3px solid var(--ink);padding:6px 14px;border-radius:6px;flex:none}
+
+/* Tableau */
+.board{background:var(--board);color:var(--white);border-radius:10px;box-shadow:0 26px 50px -30px rgba(14,42,71,.9);overflow:hidden}
+.board-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 22px;background:#0A2139}
+.board-title{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:30px;letter-spacing:.03em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.board-title svg{width:30px;height:30px;color:var(--amber)}
+.hint{font-size:14px;color:var(--muted-on-board)}
+.cols,.row summary{display:grid;grid-template-columns:minmax(220px,1.1fr) 2fr 16.5rem 28px;gap:20px;align-items:center}
+.cols{padding:10px 22px;font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:14px;color:var(--muted-on-board);border-bottom:1px solid var(--row-line)}
+.row{border-bottom:1px solid var(--row-line)}
+.row:nth-child(even){background:var(--board-2)}
+.row summary{list-style:none;cursor:pointer;padding:14px 22px;min-height:72px}
+.row summary::-webkit-details-marker{display:none}
+.row summary:hover{background:rgba(255,184,28,.07)}
+.app{display:flex;align-items:center;gap:14px}
+.app img,.app svg{width:44px;height:44px;border-radius:12px;flex:none}
+.app strong{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px;line-height:1.05;display:block}
+.app strong .pre{font-weight:500;color:var(--muted-on-board)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.dest{color:#DCE6EF;font-size:16px}
+.chev{width:22px;height:22px;color:var(--muted-on-board);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.row[open] .chev{transform:rotate(180deg)}
+.detail{display:grid;grid-template-columns:minmax(220px,1.1fr) 2fr 16.5rem 28px;gap:20px;padding:4px 22px 22px}
+.detail-body{grid-column:2 / 4;display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
+.detail-body img{width:150px;border-radius:14px;border:2px solid #0A2139}
+.detail-body ul{list-style:none;padding:0;display:grid;gap:10px;font-size:16px}
+.detail-body a{color:var(--amber);font-weight:700}
+.detail-body .muted{color:var(--muted-on-board)}
+
+/* Volets à palettes */
+.flap{display:inline-flex;gap:2px;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:18px;text-transform:uppercase}
+.flap span{display:inline-grid;place-items:center;width:.92em;height:1.5em;background:var(--cell);color:var(--white);border-radius:2px;position:relative;box-shadow:inset 0 -1px 0 rgba(255,255,255,.06)}
+.flap span::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.6)}
+.flap span.sp{background:transparent;box-shadow:none;width:.45em}
+.flap span.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;background:none;box-shadow:none}
+.flap span.sr-only::after{display:none}
+.flap span.sp::after{display:none}
+.flap.go span{color:var(--amber)}
+
+.notice{display:flex;gap:16px;align-items:flex-start;padding:18px 22px;border-top:1px solid var(--row-line);background:#0A2139}
+.notice svg{width:26px;height:26px;color:var(--amber);flex:none;margin-top:2px}
+.notice p{color:#DCE6EF;max-width:80ch}
+.notice b{color:var(--amber);font-weight:700}
+.board-btn{display:inline-flex;align-items:center;gap:12px;background:var(--amber);color:var(--ink);text-decoration:none;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:21px;letter-spacing:.02em;padding:10px 22px;border-radius:8px;transition:transform .15s,background .15s}
+.board-btn:hover{background:#FFC844;transform:translateY(-1px)}
+.board-btn svg{width:24px;height:24px}
+
+/* Voie loisirs */
+.leisure{background:#FFFFFF;padding:80px 0 88px}
+.plate{display:inline-flex;align-items:stretch;border-radius:8px;overflow:hidden;box-shadow:0 10px 24px -16px rgba(14,42,71,.8);margin-bottom:12px}
+.plate .num{background:var(--board);color:#fff;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:40px;line-height:1;padding:10px 18px;display:grid;place-items:center}
+.plate .name{background:var(--enamel);color:var(--navy-text);font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,40px);padding:8px 20px;display:flex;align-items:center;border:3px solid var(--board);border-left:0;border-radius:0 8px 8px 0}
+.leisure .intro{color:#3A4652;margin-bottom:30px;font-size:18px}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.game{border-radius:28px;padding:28px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;border:3px solid #2A1A0A;box-shadow:0 14px 28px -18px rgba(42,26,10,.7)}
+.game.quizz{background:#FFE14D}
+.game.tornade{background:linear-gradient(180deg,#BFE3FF calc(100% - 18px),#9ED67A calc(100% - 18px))}
+.game img{width:112px;height:112px;border-radius:30px;border:3px solid #2A1A0A}
+.game h3{font-family:"Baloo 2",cursive;font-size:30px;line-height:1.05;font-weight:800;color:#2A1A0A}
+.game p{font-size:16px;margin:6px 0 12px;color:#3B2A10}
+.game.tornade p{color:#163B2A}
+.pill{display:inline-block;font-weight:700;font-size:13px;padding:5px 12px;border-radius:100px;background:#2A1A0A;color:#FFE14D}
+
+/* Guichet */
+footer{background:var(--board);color:#DCE6EF;padding:56px 0 36px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer h2,footer h4{font-family:"Barlow Condensed",sans-serif;color:#fff}
+footer h2{font-size:34px;font-weight:800;margin-bottom:8px}
+footer h4{font-size:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+footer ul{list-style:none;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--amber);text-decoration:underline}
+.legal{grid-column:1/-1;border-top:1px solid var(--row-line);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--muted-on-board)}
+
+@media (max-width:900px){
+  .cols{display:none}
+  .row summary{grid-template-columns:1fr 24px;grid-template-areas:"app chev" "flap flap" "dest dest";gap:8px 14px}
+  .row summary .app{grid-area:app}.row summary .dest{grid-area:dest;padding-left:58px;font-size:15px}
+  .row summary .flap{grid-area:flap;padding-left:58px}.row summary .chev{grid-area:chev}
+  .detail{grid-template-columns:1fr;padding:0 22px 20px}
+  .detail-body{grid-column:1;padding-left:58px}
+  .games{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .sign nav{display:none}.lang{margin-left:auto}
+  .wrap{padding:0 14px}
+  .hero{padding:28px 0 56px}
+  .clock{display:none}
+  .board-head,.row summary,.notice{padding-left:14px;padding-right:14px}
+  .flap{font-size:14px}
+  .row summary .dest,.row summary .flap,.detail-body{padding-left:0}
+  .detail{padding:0 14px 18px}
+  .board-btn{width:100%;justify-content:space-between;font-size:20px}
+  .game{grid-template-columns:1fr}.game img{width:92px;height:92px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ic-pdf" viewBox="0 0 512 512"><rect width="512" height="512" fill="#1565C0"/><path d="M168 120h130l66 66v206a14 14 0 0 1-14 14H168a14 14 0 0 1-14-14V134a14 14 0 0 1 14-14z" fill="#fff"/><path d="M298 120v52a14 14 0 0 0 14 14h52z" fill="#FF8A80"/><rect x="194" y="236" width="124" height="16" rx="8" fill="#64A8F5"/><rect x="194" y="276" width="124" height="16" rx="8" fill="#64A8F5"/><rect x="194" y="316" width="80" height="16" rx="8" fill="#64A8F5"/></symbol>
+    <symbol id="ic-cam" viewBox="0 0 512 512"><rect width="512" height="512" fill="#1565C0"/><path d="M196 162l20-30h80l20 30h46a24 24 0 0 1 24 24v164a24 24 0 0 1-24 24H150a24 24 0 0 1-24-24V186a24 24 0 0 1 24-24z" fill="#fff"/><rect x="206" y="214" width="100" height="120" rx="6" fill="none" stroke="#1565C0" stroke-width="14"/><rect x="226" y="246" width="60" height="10" rx="5" fill="#FF8A80"/><rect x="226" y="270" width="60" height="10" rx="5" fill="#FF8A80"/><rect x="226" y="294" width="40" height="10" rx="5" fill="#FF8A80"/></symbol>
+    <symbol id="mark" viewBox="0 0 24 24"><path d="M5 4v16h14" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9" r="3.2" fill="#FFB81C"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="dep" viewBox="0 0 24 24"><path d="M3 18h18M5 18l2-9h10l2 9M9 9V6h6v3M8 13h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.2v.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="go" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="sign">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="brand-mark"><svg><use href="#mark"/></svg></span>Ludi Cogito Studio</a>
+    <nav aria-label="Sections">
+      <a href="#departs" data-en="Departures">Départs</a>
+      <a href="#loisirs" data-en="Games">Jeux</a>
+      <a href="#guichet" data-en="Ticket office">Guichet</a>
+    </nav>
+    <button class="lang" data-lang-toggle>EN</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" id="departs">
+    <div class="wrap">
+      <div class="hero-top">
+        <h1 data-en="Next departures: Android apps with no ads and no tracking.">Prochains départs&nbsp;: des applis Android sans publicité ni pistage.</h1>
+        <div class="clock" id="clock" aria-hidden="true">00:00</div>
+      </div>
+
+      <div class="board">
+        <div class="board-head">
+          <span class="board-title"><svg aria-hidden="true"><use href="#dep"/></svg><span data-en="Departures">Départs</span></span>
+          <a class="board-btn" href="mailto:ludi.cogito.studio@gmail.com?subject=Devenir%20testeur" data-en-href="mailto:ludi.cogito.studio@gmail.com?subject=Become%20a%20tester"><span data-en="Get on board: become a tester">Monter à bord&nbsp;: devenir testeur</span><svg aria-hidden="true"><use href="#go"/></svg></a>
+        </div>
+        <div class="cols" aria-hidden="true"><span data-en="App">Appli</span><span>Destination</span><span data-en="Status">État</span><span></span></div>
+
+        <div class="rows">
+          <details class="row">
+            <summary>
+              <span class="app"><img src="../../img/wifi.webp" alt=""><span><strong><span class="pre">Pure</span> WiFi Scanner</strong></span></span>
+              <span class="dest" data-en="Who's on your Wi-Fi? Devices, channels, ping, ports and network security audit.">Qui est sur votre Wi-Fi&nbsp;? Appareils, canaux, ping, ports et audit du réseau.</span>
+              <span class="flap go" data-en="In testing">En test</span>
+              <svg class="chev" aria-hidden="true"><use href="#chev"/></svg>
+            </summary>
+            <div class="detail"><div class="detail-body">
+              <img src="../../img/captures/wifi-audit-fr.webp" data-en-src="../../img/captures/wifi-audit-en.webp" alt="Capture&nbsp;: audit de sécurité du réseau" data-en-alt="Screenshot: network security audit" loading="lazy">
+              <ul><li><a href="../../../WifiScanner/privacy/" data-en="Privacy policy">Politique de confidentialité</a></li></ul>
+            </div></div>
+          </details>
+          <details class="row">
+            <summary>
+              <span class="app"><img src="../../img/call.webp" alt=""><span><strong><span class="pre">Pure</span> Call Recorder</strong></span></span>
+              <span class="dest" data-en="Your calls recorded automatically, sorted and easy to find.">Vos appels enregistrés automatiquement et faciles à retrouver.</span>
+              <span class="flap go" data-en="In testing">En test</span>
+              <svg class="chev" aria-hidden="true"><use href="#chev"/></svg>
+            </summary>
+            <div class="detail"><div class="detail-body"><ul><li><a href="../../../CallRecorder/privacy/" data-en="Privacy policy">Politique de confidentialité</a></li></ul></div></div>
+          </details>
+          <details class="row">
+            <summary>
+              <span class="app"><img src="../../img/barcode.webp" alt=""><span><strong><span class="pre">Pure</span> Barcode Scanner</strong></span></span>
+              <span class="dest" data-en="QR codes and barcodes scanned in one move, content checked before it opens.">QR codes et codes-barres scannés en un geste, contenu vérifié avant de l'ouvrir.</span>
+              <span class="flap" data-en="In the works">En préparation</span>
+              <svg class="chev" aria-hidden="true"><use href="#chev"/></svg>
+            </summary>
+            <div class="detail"><div class="detail-body"><ul><li><a href="../../../PureBarcodeScanner/privacy/" data-en="Privacy policy">Politique de confidentialité</a></li></ul></div></div>
+          </details>
+          <details class="row">
+            <summary>
+              <span class="app"><img src="../../img/level.webp" alt=""><span><strong><span class="pre">Pure</span> Bubble Level</strong></span></span>
+              <span class="dest" data-en="Accurate bubble level and inclinometer. Surface, wall and plumb.">Niveau à bulle et inclinomètre précis. Surface, mur et aplomb.</span>
+              <span class="flap" data-en="In the works">En préparation</span>
+              <svg class="chev" aria-hidden="true"><use href="#chev"/></svg>
+            </summary>
+            <div class="detail"><div class="detail-body">
+              <img src="../../img/captures/niveau-fr.webp" data-en-src="../../img/captures/niveau-en.webp" alt="Capture&nbsp;: niveau en mode surface" data-en-alt="Screenshot: surface mode" loading="lazy">
+              <ul><li><a href="../../../BubbleLevel/privacy/" data-en="Privacy policy">Politique de confidentialité</a></li></ul>
+            </div></div>
+          </details>
+          <details class="row">
+            <summary>
+              <span class="app"><svg aria-hidden="true"><use href="#ic-pdf"/></svg><span><strong><span class="pre">Pure</span> PDF Reader</strong></span></span>
+              <span class="dest" data-en="Read, search, bookmark and sign your PDFs.">Lisez, cherchez, marquez et signez vos PDF.</span>
+              <span class="flap" data-en="In the works">En préparation</span>
+              <svg class="chev" aria-hidden="true"><use href="#chev"/></svg>
+            </summary>
+            <div class="detail"><div class="detail-body"><ul><li class="muted" data-en="Privacy policy coming">Politique de confidentialité à venir</li></ul></div></div>
+          </details>
+          <details class="row">
+            <summary>
+              <span class="app"><svg aria-hidden="true"><use href="#ic-cam"/></svg><span><strong><span class="pre">Pure</span> Camera Scanner</strong></span></span>
+              <span class="dest" data-en="Scan your documents with the camera.">Numérisez vos documents avec l'appareil photo.</span>
+              <span class="flap" data-en="In the works">En préparation</span>
+              <svg class="chev" aria-hidden="true"><use href="#chev"/></svg>
+            </summary>
+            <div class="detail"><div class="detail-body"><ul><li class="muted" data-en="Privacy policy coming">Politique de confidentialité à venir</li></ul></div></div>
+          </details>
+        </div>
+
+        <div class="notice">
+          <svg aria-hidden="true"><use href="#info"/></svg>
+          <p data-en="<b>Passenger information:</b> no app leaving this station carries an ad tracker. Pro is paid once, no subscription."><b>Information voyageurs&nbsp;:</b> aucune appli au départ de cette gare ne transporte de traceur publicitaire. La version Pro se paie une fois, sans abonnement.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="leisure" id="loisirs">
+    <div class="wrap">
+      <div class="plate"><span class="num">L</span><h2 class="name" data-en="Leisure platform">Voie Loisirs</h2></div>
+      <p class="intro" data-en="Two games, each with its own mood.">Deux jeux, chacun avec sa propre ambiance.</p>
+      <div class="games">
+        <article class="game quizz">
+          <img src="../../img/quizz.webp" alt="Icône de Quizz Insolite" data-en-alt="Quizz Insolite icon">
+          <div>
+            <h3>Quizz Insolite</h3>
+            <p data-en="Strange questions, all true. Answer by how sure you are, then challenge your friends.">Des questions étranges, toutes vraies. Réponds selon ton degré de certitude, puis défie tes amis.</p>
+            <span class="pill" data-en="In testing">En test</span>
+          </div>
+        </article>
+        <article class="game tornade">
+          <img src="../../img/tornade.webp" alt="Icône de Tornade Urbaine" data-en-alt="Tornade Urbaine icon">
+          <div>
+            <h3>Tornade Urbaine</h3>
+            <p data-en="Steer a small tornado through a toy city and swallow everything smaller than you to grow.">Pilote une petite tornade dans une ville jouet et aspire tout ce qui est plus petit que toi pour grossir.</p>
+            <span class="pill" data-en="In the works">En préparation</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="guichet">
+  <div class="wrap">
+    <div>
+      <h2 data-en="Ticket office">Guichet</h2>
+      <p style="max-width:42ch" data-en="A question or an idea? Write to the ticket office. Found a bug? Drop it at lost and found, same address.">Une question ou une idée&nbsp;? Écrivez au guichet. Un bug&nbsp;? Déposez-le aux objets trouvés, même adresse.</p>
+      <p style="margin-top:12px"><a href="mailto:ludi.cogito.studio@gmail.com" style="color:var(--amber);font-weight:700">ludi.cogito.studio@gmail.com</a></p>
+    </div>
+    <div>
+      <h4 data-en="Privacy">Confidentialité</h4>
+      <ul>
+        <li><a href="../../../WifiScanner/privacy/">Pure WiFi Scanner</a></li>
+        <li><a href="../../../CallRecorder/privacy/">Pure Call Recorder</a></li>
+        <li><a href="../../../BubbleLevel/privacy/">Pure Bubble Level</a></li>
+        <li><a href="../../../PureBarcodeScanner/privacy/">Pure Barcode Scanner</a></li>
+        <li><a href="../../../QuizzInsolite/privacy/">Quizz Insolite</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Ludi Cogito Studio</h4>
+      <ul>
+        <li data-en="Independent developer of Android apps and games.">Développeur indépendant d'applis et de jeux Android.</li>
+        <li data-en="This site sets no cookies.">Ce site ne dépose aucun cookie.</li>
+      </ul>
+    </div>
+    <div class="legal">
+      <span>© 2026 Ludi Cogito Studio</span>
+      <span data-en="Google Play and the Google Play logo are trademarks of Google LLC.">Google Play et le logo Google Play sont des marques de Google LLC.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../langue.js"></script>
+<script>
+(() => {
+  const clock = document.getElementById('clock');
+  const tick = () => { const d = new Date(); clock.textContent = String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); };
+  tick(); setInterval(tick, 15000);
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÉ';
+  function flap(el, animate) {
+    const plain = el.textContent.trim();
+    const text = plain.toUpperCase();
+    el.innerHTML = '';
+    const cells = [...text].map(ch => {
+      const s = document.createElement('span');
+      s.setAttribute('aria-hidden', 'true');
+      if (ch === ' ') { s.className = 'sp'; return s; }
+      s.textContent = animate && !still ? ABC[Math.floor(Math.random()*ABC.length)] : ch;
+      s.dataset.ch = ch; el.appendChild(s); return s;
+    });
+    const said = document.createElement('span'); said.className = 'sr-only'; said.textContent = plain;
+    el.replaceChildren(said, ...cells);
+    if (!animate || still) return;
+    cells.forEach((s, i) => {
+      if (!s.dataset.ch) return;
+      let n = 3 + Math.floor(i/2) + Math.floor(Math.random()*3);
+      const t = setInterval(() => {
+        s.textContent = --n <= 0 ? s.dataset.ch : ABC[Math.floor(Math.random()*ABC.length)];
+        if (n <= 0) clearInterval(t);
+      }, 40);
+    });
+  }
+  const all = (animate) => document.querySelectorAll('.flap').forEach(el => flap(el, animate));
+  all(true);
+  document.querySelectorAll('[data-lang-toggle]').forEach(b => b.addEventListener('click', () => all(true)));
+})();
+</script>
+</body>
+</html>

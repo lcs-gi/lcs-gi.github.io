@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Ludi Cogito Studio · Proposal A, Pure">Ludi Cogito Studio · Proposition A, Pure</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<style>
+:root{
+  color-scheme:light dark;
+  --primary:light-dark(#1565C0,#9CC3F7);
+  --on-primary:light-dark(#fff,#0B2A55);
+  --primary-container:light-dark(#DCE9FB,#173B6B);
+  --on-primary-container:light-dark(#0B3A75,#DCE9FB);
+  --secondary:light-dark(#00796B,#6FD3C5);
+  --secondary-container:light-dark(#D5F2EE,#0F4A43);
+  --bg:light-dark(#F7F9FC,#10141B);
+  --surface:light-dark(#FFFFFF,#181D26);
+  --surface-container:light-dark(#EEF2F8,#1F2530);
+  --ink:light-dark(#15202E,#E3E8F0);
+  --ink-2:light-dark(#4E596B,#A3ADBD);
+  --outline:light-dark(#D5DCE6,#323A47);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Roboto Flex",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--primary-container);color:var(--on-primary-container)}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:8px}
+img{display:block;max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+.bar.scrolled{border-bottom-color:var(--outline)}
+.bar .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.brand-mark{width:34px;height:34px;border-radius:11px;background:#1565C0;display:grid;place-items:center;flex:none}
+.brand-mark svg{width:20px;height:20px}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{text-decoration:none;padding:8px 14px;border-radius:100px;font-size:15px;font-weight:500;color:var(--ink-2)}
+.nav a:hover{background:var(--surface-container);color:var(--ink)}
+.tools{display:flex;gap:6px}
+.icon-btn{width:44px;height:44px;border-radius:100px;border:0;background:transparent;color:var(--ink-2);cursor:pointer;display:grid;place-items:center;font:600 14px "Roboto Flex",sans-serif}
+.icon-btn:hover{background:var(--surface-container);color:var(--ink)}
+.icon-btn svg{width:20px;height:20px}
+
+.hero{padding:72px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+h1{font-size:clamp(40px,5.4vw,66px);line-height:1.02;letter-spacing:-.035em;font-weight:780;font-stretch:92%;margin:0 0 22px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--primary)}
+.lede{font-size:19px;color:var(--ink-2);max-width:36ch}
+.ctas{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:100px;text-decoration:none;font-weight:600;font-size:16px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{width:20px;height:20px}
+.btn-filled{background:var(--primary);color:var(--on-primary);box-shadow:0 1px 2px rgba(21,101,192,.3)}
+.btn-filled:hover{box-shadow:0 6px 18px rgba(21,101,192,.35)}
+.btn-tonal{background:var(--primary-container);color:var(--on-primary-container)}
+
+.mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;transform:rotate(-6deg)}
+.tile{aspect-ratio:1;border-radius:30%;overflow:hidden;box-shadow:0 12px 28px -10px rgba(11,58,117,.45);animation:float 6s ease-in-out infinite}
+.tile:nth-child(3n+2){transform:translateY(40px)}
+.tile:nth-child(2){animation-delay:-1s}.tile:nth-child(3){animation-delay:-2s}.tile:nth-child(4){animation-delay:-3s}.tile:nth-child(5){animation-delay:-4s}.tile:nth-child(6){animation-delay:-5s}
+.tile img,.tile svg,.card-icon img,.card-icon svg{width:100%;height:100%}
+@keyframes float{50%{translate:0 -8px}}
+@media (prefers-reduced-motion:reduce){.tile{animation:none}}
+
+.promises{padding:0 0 96px}
+.promises .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.promise{background:var(--surface);border:1px solid var(--outline);border-radius:20px;padding:26px}
+.promise-ic{width:44px;height:44px;border-radius:14px;background:var(--primary-container);color:var(--primary);display:grid;place-items:center;margin-bottom:16px}
+.promise-ic svg{width:24px;height:24px}
+.promise h3{font-size:20px;letter-spacing:-.01em;margin-bottom:6px}
+.promise p{color:var(--ink-2);font-size:15.5px}
+
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:32px}
+h2{font-size:clamp(30px,3.6vw,42px);letter-spacing:-.03em;line-height:1.08;font-weight:760;font-stretch:94%;text-wrap:balance}
+.section-head p{color:var(--ink-2);max-width:44ch}
+
+.pure{padding:0 0 96px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:14px;border:1px solid var(--outline)}
+.card-top{display:flex;align-items:center;gap:16px}
+.card-icon{width:64px;height:64px;border-radius:30%;overflow:hidden;flex:none}
+.card h3{font-size:20px;letter-spacing:-.01em;line-height:1.2}
+.card h3 .pre{font-weight:450;color:var(--ink-2)}
+.card p{color:var(--ink-2);font-size:15.5px;flex:1}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:5px 12px;border-radius:8px;border:1px solid var(--outline);color:var(--ink-2)}
+.chip.test{background:var(--secondary-container);border-color:transparent;color:var(--secondary)}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.policy{font-size:14px;font-weight:600;color:var(--primary);text-decoration:none}
+.policy:hover{text-decoration:underline}
+.policy.none{color:var(--ink-2);font-weight:500}
+
+.shots{padding:0 0 104px}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:20px;overflow-x:auto;padding:8px 4px 20px;scroll-snap-type:x mandatory;scrollbar-color:var(--outline) transparent}
+.strip figure{scroll-snap-align:start}
+.strip img{border-radius:22px;border:1px solid var(--outline);box-shadow:0 18px 34px -22px rgba(11,58,117,.5);aspect-ratio:1/2;object-fit:cover;width:100%;background:var(--surface)}
+.strip figcaption{font-size:14px;color:var(--ink-2);margin-top:10px;font-weight:500}
+
+.games{background:#FFE14D;color:#2A1A0A;padding:96px 0 104px;border-radius:48px 48px 0 0;position:relative;overflow:hidden}
+.games::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 20%,rgba(255,255,255,.55) 0 2px,transparent 3px) 0 0/38px 38px;opacity:.6;pointer-events:none}
+.games .wrap{position:relative}
+.games h2{font-family:"Baloo 2",cursive;font-weight:800;font-stretch:normal;font-size:clamp(36px,4.4vw,54px);letter-spacing:-.01em}
+.games .section-head p{color:#5C4413}
+.games-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.game{border-radius:36px;padding:30px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;border:3px solid #2A1A0A;box-shadow:0 10px 24px -12px rgba(42,26,10,.6)}
+.game.quizz{background:#FFF6CC}
+.game.tornade{background:linear-gradient(180deg,#BFE3FF calc(100% - 18px),#9ED67A calc(100% - 18px))}
+.game img{width:120px;height:120px;border-radius:32px;border:3px solid #2A1A0A}
+.game h3{font-family:"Baloo 2",cursive;font-size:30px;line-height:1.05;font-weight:800}
+.game p{font-size:16px;margin:8px 0 14px;color:#4A3512}
+.game.tornade p{color:#163B2A}
+.pill{display:inline-block;font-weight:700;font-size:13px;padding:6px 14px;border-radius:100px;background:#2A1A0A;color:#FFE14D}
+
+footer{background:var(--surface-container);padding:56px 0 40px;font-size:15px;color:var(--ink-2)}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer h4{color:var(--ink);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+footer ul{list-style:none;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--primary);text-decoration:underline}
+.legal{grid-column:1/-1;border-top:1px solid var(--outline);padding-top:24px;margin-top:8px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px}
+
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.games-grid{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .nav{display:none}.tools{margin-left:auto}
+  .hero{padding:40px 0 64px}.hero .wrap{grid-template-columns:1fr;gap:56px}
+  .mosaic{max-width:290px;margin:0 auto 32px}
+  .promises .wrap,.grid{grid-template-columns:1fr}
+  .section-head{flex-direction:column;align-items:start}
+  .game{grid-template-columns:1fr}.game img{width:96px;height:96px}
+  footer .wrap{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ic-pdf" viewBox="0 0 512 512"><rect width="512" height="512" fill="#1565C0"/><path d="M168 120h130l66 66v206a14 14 0 0 1-14 14H168a14 14 0 0 1-14-14V134a14 14 0 0 1 14-14z" fill="#fff"/><path d="M298 120v52a14 14 0 0 0 14 14h52z" fill="#FF8A80"/><rect x="194" y="236" width="124" height="16" rx="8" fill="#64A8F5"/><rect x="194" y="276" width="124" height="16" rx="8" fill="#64A8F5"/><rect x="194" y="316" width="80" height="16" rx="8" fill="#64A8F5"/></symbol>
+    <symbol id="ic-cam" viewBox="0 0 512 512"><rect width="512" height="512" fill="#1565C0"/><path d="M196 162l20-30h80l20 30h46a24 24 0 0 1 24 24v164a24 24 0 0 1-24 24H150a24 24 0 0 1-24-24V186a24 24 0 0 1 24-24z" fill="#fff"/><rect x="206" y="214" width="100" height="120" rx="6" fill="none" stroke="#1565C0" stroke-width="14"/><rect x="226" y="246" width="60" height="10" rx="5" fill="#FF8A80"/><rect x="226" y="270" width="60" height="10" rx="5" fill="#FF8A80"/><rect x="226" y="294" width="40" height="10" rx="5" fill="#FF8A80"/></symbol>
+    <symbol id="mark" viewBox="0 0 24 24"><path d="M5 4v16h14" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9" r="3.2" fill="#FF8A80"/></symbol>
+  </defs>
+</svg>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="brand-mark"><svg><use href="#mark"/></svg></span>Ludi Cogito Studio</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#pure" data-en="Pure apps">Applis Pure</a>
+      <a href="#jeux" data-en="Games">Jeux</a>
+      <a href="#contact" data-en="Contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" data-lang-toggle>EN</button>
+      <button class="icon-btn" id="theme" aria-label="Thème clair ou sombre" data-en-aria="Light or dark theme">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.4 5.4 0 0 1-7.54-7.54A9 9 0 0 0 12 3z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1 data-en="Apps that do <em>one thing</em>, and do it well.">Des applis qui font <em>une chose</em>, et la font bien.</h1>
+        <p class="lede" data-en="Pure apps show no ads and send nothing about you. Pro is a one-time purchase that stays yours.">Les applis Pure n'affichent aucune publicité et n'envoient rien sur vous. La version Pro s'achète une fois, pour toujours.</p>
+        <div class="ctas">
+          <a class="btn btn-filled" href="#pure" data-en="See the apps">Voir les applis</a>
+          <a class="btn btn-tonal" href="mailto:ludi.cogito.studio@gmail.com?subject=Devenir%20testeur" data-en-href="mailto:ludi.cogito.studio@gmail.com?subject=Become%20a%20tester">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            <span data-en="Become a tester">Devenir testeur</span>
+          </a>
+        </div>
+      </div>
+      <div class="mosaic" aria-hidden="true">
+        <div class="tile"><img src="../../img/wifi.webp" alt=""></div>
+        <div class="tile"><img src="../../img/call.webp" alt=""></div>
+        <div class="tile"><img src="../../img/barcode.webp" alt=""></div>
+        <div class="tile"><img src="../../img/level.webp" alt=""></div>
+        <div class="tile"><svg><use href="#ic-pdf"/></svg></div>
+        <div class="tile"><svg><use href="#ic-cam"/></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="promises">
+    <h2 class="sr-only" data-en="Commitments">Engagements</h2>
+    <div class="wrap">
+      <div class="promise">
+        <div class="promise-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6z"/></svg></div>
+        <h3 data-en="Your data stays on your phone">Vos données restent sur votre téléphone</h3>
+        <p data-en="No account, no usage stats sent, no ad trackers.">Pas de compte, pas de statistiques envoyées, pas de traceur publicitaire.</p>
+      </div>
+      <div class="promise">
+        <div class="promise-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM4 12a8 8 0 0 1 12.9-6.3L5.7 16.9A7.96 7.96 0 0 1 4 12zm8 8a7.96 7.96 0 0 1-4.9-1.7L18.3 7.1A8 8 0 0 1 12 20z"/></svg></div>
+        <h3 data-en="No ads">Aucune publicité</h3>
+        <p data-en="No banners or videos on top of what you're doing.">Pas de bannière ni de vidéo par-dessus ce que vous faites.</p>
+      </div>
+      <div class="promise">
+        <div class="promise-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 11.6 12.4 2.6A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7c0 .55.22 1.05.59 1.42l9 9a2 2 0 0 0 2.82 0l7-7a2 2 0 0 0 0-2.82zM6.5 8a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg></div>
+        <h3 data-en="Pro, paid once">Pro en achat unique</h3>
+        <p data-en="No subscription. What's free stays free.">Pas d'abonnement. Ce qui est gratuit le reste.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pure" id="pure">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-en="The Pure range">La gamme Pure</h2>
+        <p data-en="Same look and same rules from one app to the next, in English and French.">Même style et mêmes principes d'une appli à l'autre, en français et en anglais.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top"><div class="card-icon"><img src="../../img/wifi.webp" alt=""></div><h3><span class="pre">Pure</span> WiFi Scanner</h3></div>
+          <p data-en="Who's on your Wi-Fi? Devices, channels, ping, ports and network security audit.">Qui est sur votre Wi-Fi&nbsp;? Appareils, canaux, ping, ports et audit du réseau.</p>
+          <div class="card-foot"><span class="chip test" data-en="In testing">En test</span><a class="policy" href="../../../WifiScanner/privacy/" data-en="Privacy policy">Politique de confidentialité</a></div>
+        </article>
+        <article class="card">
+          <div class="card-top"><div class="card-icon"><img src="../../img/call.webp" alt=""></div><h3><span class="pre">Pure</span> Call Recorder</h3></div>
+          <p data-en="Your calls recorded automatically, sorted and easy to find.">Vos appels enregistrés automatiquement et faciles à retrouver.</p>
+          <div class="card-foot"><span class="chip test" data-en="In testing">En test</span><a class="policy" href="../../../CallRecorder/privacy/" data-en="Privacy policy">Politique de confidentialité</a></div>
+        </article>
+        <article class="card">
+          <div class="card-top"><div class="card-icon"><img src="../../img/barcode.webp" alt=""></div><h3><span class="pre">Pure</span> Barcode Scanner</h3></div>
+          <p data-en="QR codes and barcodes scanned in one move, content checked before it opens.">QR codes et codes-barres scannés en un geste, contenu vérifié avant de l'ouvrir.</p>
+          <div class="card-foot"><span class="chip" data-en="In the works">En préparation</span><a class="policy" href="../../../PureBarcodeScanner/privacy/" data-en="Privacy policy">Politique de confidentialité</a></div>
+        </article>
+        <article class="card">
+          <div class="card-top"><div class="card-icon"><img src="../../img/level.webp" alt=""></div><h3><span class="pre">Pure</span> Bubble Level</h3></div>
+          <p data-en="Accurate bubble level and inclinometer. Surface, wall and plumb.">Niveau à bulle et inclinomètre précis. Surface, mur et aplomb.</p>
+          <div class="card-foot"><span class="chip" data-en="In the works">En préparation</span><a class="policy" href="../../../BubbleLevel/privacy/" data-en="Privacy policy">Politique de confidentialité</a></div>
+        </article>
+        <article class="card">
+          <div class="card-top"><div class="card-icon"><svg><use href="#ic-pdf"/></svg></div><h3><span class="pre">Pure</span> PDF Reader</h3></div>
+          <p data-en="Read, search, bookmark and sign your PDFs.">Lisez, cherchez, marquez et signez vos PDF.</p>
+          <div class="card-foot"><span class="chip" data-en="In the works">En préparation</span><span class="policy none" data-en="Policy coming">Politique à venir</span></div>
+        </article>
+        <article class="card">
+          <div class="card-top"><div class="card-icon"><svg><use href="#ic-cam"/></svg></div><h3><span class="pre">Pure</span> Camera Scanner</h3></div>
+          <p data-en="Scan your documents with the camera.">Numérisez vos documents avec l'appareil photo.</p>
+          <div class="card-foot"><span class="chip" data-en="In the works">En préparation</span><span class="policy none" data-en="Policy coming">Politique à venir</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="shots">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-en="The apps as they are">Les applis telles qu'elles sont</h2>
+        <p data-en="Screenshots from the apps.">Captures des applis.</p>
+      </div>
+      <div class="strip">
+        <figure><img src="../../img/captures/wifi-appareils-fr.webp" data-en-src="../../img/captures/wifi-appareils-en.webp" alt="Pure WiFi Scanner&nbsp;: liste des appareils du réseau" data-en-alt="Pure WiFi Scanner: list of devices on the network" loading="lazy"><figcaption>Pure WiFi Scanner</figcaption></figure>
+        <figure><img src="../../img/captures/wifi-audit-fr.webp" data-en-src="../../img/captures/wifi-audit-en.webp" alt="Pure WiFi Scanner&nbsp;: audit de sécurité" data-en-alt="Pure WiFi Scanner: security audit" loading="lazy"><figcaption data-en="Pure WiFi Scanner, audit">Pure WiFi Scanner, audit</figcaption></figure>
+        <figure><img src="../../img/captures/niveau-fr.webp" data-en-src="../../img/captures/niveau-en.webp" alt="Pure Bubble Level&nbsp;: niveau en mode surface" data-en-alt="Pure Bubble Level: surface mode" loading="lazy"><figcaption>Pure Bubble Level</figcaption></figure>
+        <figure><img src="../../img/captures/quizz-question-fr.webp" data-en-src="../../img/captures/quizz-question-en.webp" alt="Quizz Insolite&nbsp;: une question et trois façons de répondre" data-en-alt="Quizz Insolite: a question and three ways to answer" loading="lazy"><figcaption>Quizz Insolite</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="games" id="jeux">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-en="And to play…">Et pour jouer…</h2>
+        <p data-en="The games have a character of their own: a few minutes' break, or an evening with friends.">Les jeux ont leur propre caractère&nbsp;: quelques minutes de pause, ou une soirée entre amis.</p>
+      </div>
+      <div class="games-grid">
+        <article class="game quizz">
+          <img src="../../img/quizz.webp" alt="Icône de Quizz Insolite" data-en-alt="Quizz Insolite icon">
+          <div>
+            <h3>Quizz Insolite</h3>
+            <p data-en="Strange questions, all true. Answer by how sure you are, then challenge your friends.">Des questions étranges, toutes vraies. Réponds selon ton degré de certitude, puis défie tes amis.</p>
+            <span class="pill" data-en="In testing">En test</span>
+          </div>
+        </article>
+        <article class="game tornade">
+          <img src="../../img/tornade.webp" alt="Icône de Tornade Urbaine" data-en-alt="Tornade Urbaine icon">
+          <div>
+            <h3>Tornade Urbaine</h3>
+            <p data-en="Steer a small tornado through a toy city and swallow everything smaller than you to grow.">Pilote une petite tornade dans une ville jouet et aspire tout ce qui est plus petit que toi pour grossir.</p>
+            <span class="pill" data-en="In the works">En préparation</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#top" style="color:var(--ink);margin-bottom:12px"><span class="brand-mark"><svg><use href="#mark"/></svg></span>Ludi Cogito Studio</a>
+      <p style="max-width:38ch" data-en="Independent developer of Android apps and games. A question, a bug, an idea? Write to me.">Développeur indépendant d'applis et de jeux Android. Une question, un bug, une idée&nbsp;? Écrivez-moi.</p>
+    </div>
+    <div>
+      <h4 data-en="Privacy">Confidentialité</h4>
+      <ul>
+        <li><a href="../../../WifiScanner/privacy/">Pure WiFi Scanner</a></li>
+        <li><a href="../../../CallRecorder/privacy/">Pure Call Recorder</a></li>
+        <li><a href="../../../BubbleLevel/privacy/">Pure Bubble Level</a></li>
+        <li><a href="../../../PureBarcodeScanner/privacy/">Pure Barcode Scanner</a></li>
+        <li><a href="../../../QuizzInsolite/privacy/">Quizz Insolite</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:ludi.cogito.studio@gmail.com">ludi.cogito.studio@gmail.com</a></li>
+        <li data-en="This site sets no cookies.">Ce site ne dépose aucun cookie.</li>
+      </ul>
+    </div>
+    <div class="legal">
+      <span>© 2026 Ludi Cogito Studio</span>
+      <span data-en="Google Play and the Google Play logo are trademarks of Google LLC.">Google Play et le logo Google Play sont des marques de Google LLC.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../langue.js"></script>
+<script>
+  const bar=document.getElementById('bar');
+  addEventListener('scroll',()=>bar.classList.toggle('scrolled',scrollY>8),{passive:true});
+  const root=document.documentElement;
+  document.getElementById('theme').addEventListener('click',()=>{
+    const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme=dark?'light':'dark';
+  });
+</script>
+</body>
+</html>
