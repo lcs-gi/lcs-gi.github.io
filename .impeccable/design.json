@@ -428,7 +428,7 @@
       },
       {
         "name": "The Self-Hosted Rule",
-        "body": "Toute police est servie par le site (`vitrine/fonts/`), sous licence libre. Pas de Google Fonts ni de CDN, pour ne transmettre l'adresse IP des visiteurs à personne.",
+        "body": "Toute police est servie par le site (`assets/fonts/`), sous licence libre. Pas de Google Fonts ni de CDN, pour ne transmettre l'adresse IP des visiteurs à personne.",
         "section": "typography"
       },
       {

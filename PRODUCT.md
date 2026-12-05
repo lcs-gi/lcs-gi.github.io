@@ -23,7 +23,7 @@ The "Pure" utility apps share one promise: no advertising, no tracking or data c
 ## Operating Context
 
 - Static site on GitHub Pages, repository `lcs-gi/lcs-gi.github.io` (public). No server code, no cookies, no analytics.
-- A custom domain (`ludicogito.com`) is being bought; until it is linked the site is served at `https://lcs-gi.github.io/`.
+- Custom domain: `https://ludicogito.com/` (bought at OVHcloud, linked 2026-12-05). Old `https://lcs-gi.github.io/` addresses redirect to it.
 - The same repository serves files the apps depend on, which must stay at their paths: `/.well-known/assetlinks.json` (App Links), `/QuizzInsolite/duel/` (duel fallback page), `/<App>/privacy/` policy pages, later `app-ads.txt`.
 
 ## Capabilities and Constraints
@@ -46,7 +46,7 @@ Languages: French and English (apps default to English, French on French phones)
 
 ## Brand Commitments
 
-- Studio name: Ludi Cogito Studio. Public contact: ludi.cogito.studio@gmail.com.
+- Studio name: Ludi Cogito Studio. Public contact: contact@ludicogito.com.
 - The Pure apps share one visual identity in code (Material 3, blue `#1565C0`, teal `#00897B`, coral and lime accents in the icons). The user asked for one site proposal that stays faithful to it and two that explore other worlds (2026-12-05).
 - The games are visually apart from the Pure line.
 - An approved homepage mockup exists at `vitrine/index.html` (Pure Material style).

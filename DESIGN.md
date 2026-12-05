@@ -184,7 +184,7 @@ Roboto Flex est la voix des applis. Les titres sont serrés en largeur et très 
 ### Named Rules
 **The Inline Range Rule.** « Pure » s'écrit sur la même ligne que le nom de l'appli, en graisse 450 et en ardoise, suivi du nom en gras. Jamais en petite ligne de capitales au-dessus du nom.
 
-**The Self-Hosted Rule.** Toute police est servie par le site (`vitrine/fonts/`), sous licence libre. Pas de Google Fonts ni de CDN, pour ne transmettre l'adresse IP des visiteurs à personne.
+**The Self-Hosted Rule.** Toute police est servie par le site (`assets/fonts/`), sous licence libre. Pas de Google Fonts ni de CDN, pour ne transmettre l'adresse IP des visiteurs à personne.
 
 ## Layout
 

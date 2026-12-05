@@ -1,7 +1,7 @@
 ---
 version: 1
 slug: "vitrine-propositions-pure-index-html"
-primary_target: "vitrine/propositions/pure/index.html"
+primary_target: "index.html"
 related_targets: []
 ---
 
