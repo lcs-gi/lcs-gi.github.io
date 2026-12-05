@@ -35,8 +35,10 @@ Apps (status on 2026-12-05):
 - Pure Bubble Level: bubble level and inclinometer, surface, wall, plumb. In development.
 - Pure PDF Reader: read, search, annotate and sign PDFs. In development.
 - Pure Camera Scanner: in development; short description not written yet (undecided).
-- Quizz Insolite (game): strange but true questions, answer by degree of certainty, asynchronous duels by link. No ads. Testing.
-- Tornade Urbaine (game, Godot): steer a small tornado through a toy city and swallow what is smaller than you to grow. Same-Wi-Fi multiplayer. In development; games may carry ads and purchases.
+- Quizz Insolite (game): strange but true questions, answer by degree of certainty, asynchronous duels by link. Educational game: no ads, one in-app pass. Testing.
+- Tornade Urbaine (game, Godot): steer a small tornado through a toy city and swallow what is smaller than you to grow. Same-Wi-Fi multiplayer. In development. Entertainment game: ads and in-app purchases.
+
+Monetization by family (confirmed 2026-12-05): Pure apps and educational games (Quizz Insolite and future ones) never show ads; Pure apps sell Pro as a one-time purchase. Entertainment games (Tornade Urbaine and future ones) carry ads and in-app purchases. The "no ads" promise on the site applies to Pure apps and educational games only, never to the games family as a whole.
 
 No app is in production on Play yet: no download counts, ratings or store links exist. Draft Pro prices sit in some `store/listing.md` files (Bubble Level 3,99 €, PDF Reader and Camera Scanner 4,99 €) but are not final; the site shows no prices.
 

@@ -1,0 +1,460 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T13:38:58+00:00",
+  "title": "Design System: Ludi Cogito Studio",
+  "extensions": {
+    "colorMeta": {
+      "pure-blue": {
+        "role": "primary",
+        "displayName": "Bleu Pure",
+        "canonical": "light-dark(#1565C0,#9CC3F7)",
+        "tonalRamp": [
+          "#11253B",
+          "#19416E",
+          "#1C5CA6",
+          "#1977E2",
+          "#5296E3",
+          "#8AB5E6",
+          "#BED4ED",
+          "#ECF2F8"
+        ]
+      },
+      "on-pure-blue": {
+        "role": "primary",
+        "displayName": "Texte sur bleu",
+        "canonical": "light-dark(#fff,#0B2A55)",
+        "tonalRamp": [
+          "#262626",
+          "#434343",
+          "#616161",
+          "#7E7E7E",
+          "#9B9B9B",
+          "#B8B8B8",
+          "#D5D5D5",
+          "#F2F2F2"
+        ]
+      },
+      "pale-blue-container": {
+        "role": "primary",
+        "displayName": "Conteneur bleu pâle",
+        "canonical": "light-dark(#DCE9FB,#173B6B)",
+        "tonalRamp": [
+          "#11233B",
+          "#193D6E",
+          "#1C56A5",
+          "#1A6EE1",
+          "#538FE3",
+          "#8BB1E5",
+          "#BED1EC",
+          "#ECF1F8"
+        ]
+      },
+      "on-pale-blue-container": {
+        "role": "primary",
+        "displayName": "Texte sur bleu pâle",
+        "canonical": "light-dark(#0B3A75,#DCE9FB)",
+        "tonalRamp": [
+          "#11243C",
+          "#173E6F",
+          "#1958A8",
+          "#1672E5",
+          "#5092E6",
+          "#89B3E7",
+          "#BDD2ED",
+          "#ECF2F9"
+        ]
+      },
+      "test-teal": {
+        "role": "secondary",
+        "displayName": "Sarcelle d'essai",
+        "canonical": "light-dark(#00796B,#6FD3C5)",
+        "tonalRamp": [
+          "#0C403A",
+          "#0E786C",
+          "#0BB7A3",
+          "#01FBDE",
+          "#40F5E0",
+          "#7FF1E4",
+          "#B8F2EC",
+          "#EBFAF8"
+        ]
+      },
+      "test-teal-container": {
+        "role": "secondary",
+        "displayName": "Conteneur sarcelle",
+        "canonical": "light-dark(#D5F2EE,#0F4A43)",
+        "tonalRamp": [
+          "#183430",
+          "#275F58",
+          "#338E81",
+          "#3CC0AD",
+          "#6BCBBD",
+          "#9AD6CE",
+          "#C6E5E0",
+          "#EEF6F5"
+        ]
+      },
+      "blue-white-ground": {
+        "role": "neutral",
+        "displayName": "Fond blanc bleuté",
+        "canonical": "light-dark(#F7F9FC,#10141B)",
+        "tonalRamp": [
+          "#1A2432",
+          "#2B3F5C",
+          "#395988",
+          "#4572B6",
+          "#7293C4",
+          "#9EB3D2",
+          "#C8D2E2",
+          "#EFF2F6"
+        ]
+      },
+      "surface-white": {
+        "role": "neutral",
+        "displayName": "Blanc carte",
+        "canonical": "light-dark(#FFFFFF,#181D26)",
+        "tonalRamp": [
+          "#262626",
+          "#434343",
+          "#616161",
+          "#7E7E7E",
+          "#9B9B9B",
+          "#B8B8B8",
+          "#D5D5D5",
+          "#F2F2F2"
+        ]
+      },
+      "surface-mist": {
+        "role": "neutral",
+        "displayName": "Brume",
+        "canonical": "light-dark(#EEF2F8,#1F2530)",
+        "tonalRamp": [
+          "#1B2431",
+          "#2D3F5A",
+          "#3D5984",
+          "#4A73B2",
+          "#7593C1",
+          "#A0B3D0",
+          "#C9D3E1",
+          "#EFF2F5"
+        ]
+      },
+      "ink-navy": {
+        "role": "neutral",
+        "displayName": "Encre marine",
+        "canonical": "light-dark(#15202E,#E3E8F0)",
+        "tonalRamp": [
+          "#1C2530",
+          "#304157",
+          "#405D81",
+          "#4F78AC",
+          "#7997BD",
+          "#A3B5CD",
+          "#CAD4E0",
+          "#EFF2F5"
+        ]
+      },
+      "ink-slate": {
+        "role": "neutral",
+        "displayName": "Ardoise",
+        "canonical": "light-dark(#4E596B,#A3ADBD)",
+        "tonalRamp": [
+          "#22252A",
+          "#3B414C",
+          "#535D6E",
+          "#6A7991",
+          "#8D97A9",
+          "#AFB6C1",
+          "#D1D4DA",
+          "#F1F2F3"
+        ]
+      },
+      "outline-haze": {
+        "role": "neutral",
+        "displayName": "Voile",
+        "canonical": "light-dark(#D5DCE6,#323A47)",
+        "tonalRamp": [
+          "#20252D",
+          "#364151",
+          "#4B5D76",
+          "#5E789D",
+          "#8497B2",
+          "#AAB5C6",
+          "#CED4DD",
+          "#F0F2F4"
+        ]
+      },
+      "games-yellow": {
+        "role": "tertiary",
+        "displayName": "Jaune des jeux",
+        "canonical": "#FFE14D",
+        "tonalRamp": [
+          "#40380C",
+          "#78670E",
+          "#B79A0B",
+          "#FBD001",
+          "#F5D740",
+          "#F1DE7F",
+          "#F2E8B8",
+          "#FAF7EB"
+        ]
+      },
+      "games-ink": {
+        "role": "tertiary",
+        "displayName": "Encre brune",
+        "canonical": "#2A1A0A",
+        "tonalRamp": [
+          "#362616",
+          "#644323",
+          "#95612C",
+          "#CB7E31",
+          "#D39B63",
+          "#DBB895",
+          "#E7D5C3",
+          "#F7F2EE"
+        ]
+      },
+      "quizz-cream-card": {
+        "role": "tertiary",
+        "displayName": "Crème Quizz",
+        "canonical": "#FFF6CC",
+        "tonalRamp": [
+          "#40370C",
+          "#78660E",
+          "#B7980B",
+          "#FBCE01",
+          "#F5D540",
+          "#F1DD7F",
+          "#F2E8B8",
+          "#FAF7EB"
+        ]
+      },
+      "tornade-sky": {
+        "role": "tertiary",
+        "displayName": "Ciel Tornade",
+        "canonical": "#BFE3FF",
+        "tonalRamp": [
+          "#0C2A40",
+          "#0E4A78",
+          "#0B6BB7",
+          "#018DFB",
+          "#40A6F5",
+          "#7FBFF1",
+          "#B8D9F2",
+          "#EBF3FA"
+        ]
+      },
+      "tornade-grass": {
+        "role": "tertiary",
+        "displayName": "Herbe Tornade",
+        "canonical": "#9ED67A",
+        "tonalRamp": [
+          "#233418",
+          "#3D5F27",
+          "#578E33",
+          "#6FC03C",
+          "#90CB6B",
+          "#B1D69A",
+          "#D2E5C6",
+          "#F1F6EE"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Titre d'accueil, une fois par page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Titres de section."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Noms d'applis, titres des engagements."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texte courant."
+      },
+      "body-small": {
+        "displayName": "Body small",
+        "purpose": "Textes de carte, en ardoise."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Puces d'état."
+      },
+      "games-display": {
+        "displayName": "Games display",
+        "purpose": "Titre de la section Jeux."
+      },
+      "games-title": {
+        "displayName": "Games title",
+        "purpose": "Noms de jeux."
+      }
+    },
+    "shadows": [
+      {
+        "name": "icon-tile",
+        "value": "0 12px 28px -10px rgba(11,58,117,.45)",
+        "purpose": "Sous les icônes de la mosaïque."
+      },
+      {
+        "name": "screenshot",
+        "value": "0 18px 34px -22px rgba(11,58,117,.5)",
+        "purpose": "Sous les captures."
+      },
+      {
+        "name": "button-rest",
+        "value": "0 1px 2px rgba(21,101,192,.3)",
+        "purpose": "Bouton plein au repos."
+      },
+      {
+        "name": "button-hover",
+        "value": "0 6px 18px rgba(21,101,192,.35)",
+        "purpose": "Bouton plein au survol."
+      },
+      {
+        "name": "game-card",
+        "value": "0 10px 24px -12px rgba(42,26,10,.6)",
+        "purpose": "Sous les cartes de jeu."
+      }
+    ],
+    "motion": [
+      {
+        "name": "button-lift",
+        "value": "transform .15s, box-shadow .15s",
+        "purpose": "Montée de 1 px au survol des boutons."
+      },
+      {
+        "name": "tile-float",
+        "value": "6s ease-in-out infinite, translate 0 -8px",
+        "purpose": "Flottement des icônes, coupé par prefers-reduced-motion."
+      },
+      {
+        "name": "bar-border",
+        "value": "border-color .2s",
+        "purpose": "Filet de la barre au défilement."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "900px"
+      },
+      {
+        "name": "phone",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Bouton plein",
+      "kind": "button",
+      "refersTo": "button-filled",
+      "description": "Action principale, une par écran.",
+      "html": "<a class=\"ds-btn-filled\" href=\"#\">Voir les applis</a>",
+      "css": ".ds-btn-filled{display:inline-flex;align-items:center;height:52px;padding:0 26px;border-radius:100px;background:var(--primary,#1565C0);color:var(--on-primary,#fff);font:600 16px 'Roboto Flex',system-ui,sans-serif;text-decoration:none;box-shadow:0 1px 2px rgba(21,101,192,.3);transition:transform .15s,box-shadow .15s}.ds-btn-filled:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(21,101,192,.35)}.ds-btn-filled:focus-visible{outline:3px solid #1565C0;outline-offset:3px}"
+    },
+    {
+      "name": "Bouton tonal",
+      "kind": "button",
+      "refersTo": "button-tonal",
+      "description": "Action secondaire (devenir testeur).",
+      "html": "<a class=\"ds-btn-tonal\" href=\"#\">Devenir testeur</a>",
+      "css": ".ds-btn-tonal{display:inline-flex;align-items:center;height:52px;padding:0 26px;border-radius:100px;background:#DCE9FB;color:#0B3A75;font:600 16px 'Roboto Flex',system-ui,sans-serif;text-decoration:none;transition:transform .15s}.ds-btn-tonal:hover{transform:translateY(-1px)}.ds-btn-tonal:focus-visible{outline:3px solid #1565C0;outline-offset:3px}"
+    },
+    {
+      "name": "Puce d'état",
+      "kind": "chip",
+      "refersTo": "chip-status-test",
+      "description": "État d'une appli : En test ou En préparation.",
+      "html": "<span class=\"ds-chip ds-chip-test\">En test</span> <span class=\"ds-chip\">En préparation</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:6px;font:600 13px 'Roboto Flex',system-ui,sans-serif;padding:5px 12px;border-radius:8px;border:1px solid #D5DCE6;color:#4E596B}.ds-chip::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}.ds-chip-test{background:#D5F2EE;border-color:transparent;color:#00796B}"
+    },
+    {
+      "name": "Carte d'appli",
+      "kind": "card",
+      "refersTo": "app-card",
+      "description": "Une appli Pure : icône, nom, description, état, politique.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-top\"><div class=\"ds-card-icon\"><svg viewBox=\"0 0 24 24\" fill=\"#fff\"><path d=\"M12 18a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm-4.2-4.3 1.4 1.4a4 4 0 0 1 5.6 0l1.4-1.4a6 6 0 0 0-8.4 0zM5 10.9l1.4 1.4a8 8 0 0 1 11.2 0l1.4-1.4a10 10 0 0 0-14 0z\"/></svg></div><h3><span class=\"ds-pre\">Pure</span> WiFi Scanner</h3></div><p>Qui est sur votre Wi-Fi ? Appareils, canaux, ping, ports et audit du réseau.</p><div class=\"ds-card-foot\"><span class=\"ds-chip-mini\">En test</span><a href=\"#\">Politique de confidentialité</a></div></article>",
+      "css": ".ds-card{background:#fff;border:1px solid #D5DCE6;border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:14px;max-width:340px;font-family:'Roboto Flex',system-ui,sans-serif;color:#15202E}.ds-card-top{display:flex;align-items:center;gap:16px}.ds-card-icon{width:64px;height:64px;border-radius:30%;background:#1565C0;display:grid;place-items:center}.ds-card-icon svg{width:34px;height:34px}.ds-card h3{font-size:20px;letter-spacing:-.01em;line-height:1.2;margin:0}.ds-pre{font-weight:450;color:#4E596B}.ds-card p{color:#4E596B;font-size:15.5px;margin:0;line-height:1.5}.ds-card-foot{display:flex;justify-content:space-between;align-items:center;gap:12px}.ds-chip-mini{font-size:13px;font-weight:600;padding:5px 12px;border-radius:8px;background:#D5F2EE;color:#00796B}.ds-card-foot a{font-size:14px;font-weight:600;color:#1565C0;text-decoration:none}.ds-card-foot a:hover{text-decoration:underline}.ds-card-foot a:focus-visible{outline:3px solid #1565C0;outline-offset:3px;border-radius:8px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Barre du haut : logo, liens en pilule, outils.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Applis</a><a href=\"#\">Jeux</a><a href=\"#\">Contact</a></nav>",
+      "css": ".ds-nav{display:flex;gap:4px;font-family:'Roboto Flex',system-ui,sans-serif}.ds-nav a{text-decoration:none;padding:8px 14px;border-radius:100px;font-size:15px;font-weight:500;color:#4E596B}.ds-nav a:hover{background:#EEF2F8;color:#15202E}.ds-nav a:focus-visible{outline:3px solid #1565C0;outline-offset:3px}"
+    },
+    {
+      "name": "Carte de jeu",
+      "kind": "custom",
+      "refersTo": "game-card",
+      "description": "Monde Jeux : jaune, Baloo 2, bordure d'encre de 3 px.",
+      "html": "<div class=\"ds-games\"><article class=\"ds-game\"><h3>Quizz Insolite</h3><p>Des questions étranges, toutes vraies.</p><span class=\"ds-pill\">En test</span></article></div>",
+      "css": ".ds-games{background:#FFE14D;padding:28px;border-radius:48px 48px 0 0}.ds-game{background:#FFF6CC;border:3px solid #2A1A0A;border-radius:36px;padding:30px;box-shadow:0 10px 24px -12px rgba(42,26,10,.6);color:#2A1A0A}.ds-game h3{font:800 30px/1.05 'Baloo 2',cursive;margin:0}.ds-game p{font-size:16px;margin:8px 0 14px;color:#4A3512}.ds-pill{display:inline-block;font:700 13px 'Roboto Flex',sans-serif;padding:6px 14px;border-radius:100px;background:#2A1A0A;color:#FFE14D}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La vitrine de l'appli",
+    "overview": "Le site prolonge les applis Pure au lieu de les présenter de l'extérieur. Un visiteur qui vient de la fiche Play doit retrouver le même bleu, la même police et les mêmes formes arrondies que dans l'appli qu'il a en main : c'est ce qui rend le site crédible. Le ton visuel est calme, net et sans effet de marketing ; les vraies icônes et les vraies captures portent la page.\n\nLes jeux vivent dans un second monde, volontairement différent : fond jaune, police ronde Baloo 2, bordures d'encre épaisses. Le passage d'un monde à l'autre se fait par une bande arrondie en haut, sans transition progressive.",
+    "keyCharacteristics": [
+      "Material 3 des applis Pure : surfaces blanches sur fond blanc bleuté, un seul bleu d'accent.",
+      "Typographie Roboto Flex serrée (largeur 92 à 94 %) et très grasse pour les titres.",
+      "Formes en pilule pour les actions, grands arrondis pour les cartes.",
+      "Monde Jeux séparé, jaune et dessiné à l'encre.",
+      "Thème clair et sombre suivant le système, avec bouton de bascule.",
+      "Polices auto-hébergées, aucune ressource tierce."
+    ],
+    "rules": [
+      {
+        "name": "The One Blue Rule",
+        "body": "Le bleu Pure est le seul accent du monde des applis. La sarcelle sert à l'état « En test » et à rien d'autre ; aucune autre teinte n'entre dans la partie Pure.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Worlds Rule",
+        "body": "Le jaune, l'encre brune et Baloo 2 restent dans la section Jeux ; le bleu Pure et les cartes blanches n'y entrent pas.",
+        "section": "colors"
+      },
+      {
+        "name": "The Inline Range Rule",
+        "body": "« Pure » s'écrit sur la même ligne que le nom de l'appli, en graisse 450 et en ardoise, suivi du nom en gras. Jamais en petite ligne de capitales au-dessus du nom.",
+        "section": "typography"
+      },
+      {
+        "name": "The Self-Hosted Rule",
+        "body": "Toute police est servie par le site (`vitrine/fonts/`), sous licence libre. Pas de Google Fonts ni de CDN, pour ne transmettre l'adresse IP des visiteurs à personne.",
+        "section": "typography"
+      },
+      {
+        "name": "The Action First Rule",
+        "body": "Sur téléphone, le titre, le chapeau et les deux boutons tiennent dans le premier écran ; la mosaïque vient après.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Card Rule",
+        "body": "Une carte d'appli ou d'engagement n'a pas d'ombre : un filet et un fond blanc suffisent. L'ombre signale un objet (icône, capture, jeu), pas un conteneur.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** utiliser les vraies icônes et les vraies captures des applis, dans la langue de la page.",
+      "**Do** écrire « Pure » sur la ligne du nom de l'appli, plus léger que le nom.",
+      "**Do** garder chaque couleur avec sa valeur sombre (`light-dark()`) et vérifier les deux thèmes.",
+      "**Do** fournir chaque texte en français et en anglais (attributs `data-en`).",
+      "**Do** servir les polices et les images depuis le site."
+    ],
+    "donts": [
+      "**Don't** placer une ligne de capitales au-dessus d'un titre (surtitre).",
+      "**Don't** faire entrer le jaune, Baloo 2 ou les bordures d'encre dans la partie Pure, ni le bleu Pure dans la section Jeux.",
+      "**Don't** ajouter d'ombre aux cartes d'applis ou d'engagements.",
+      "**Don't** afficher des avis, des notes, des nombres de téléchargements ou des prix tant qu'ils n'existent pas.",
+      "**Don't** charger une ressource tierce : police, script de statistiques ou image."
+    ]
+  }
+}
