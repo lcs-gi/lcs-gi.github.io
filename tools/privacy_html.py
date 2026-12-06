@@ -59,6 +59,9 @@ def main() -> None:
   h2 {{ margin-top: 2em; border-top: 1px solid color-mix(in srgb, var(--fg) 15%, transparent); padding-top: 1em; }}
   a {{ color: var(--link); }}
 </style>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png">
 </head>
 <body>
 <main>
