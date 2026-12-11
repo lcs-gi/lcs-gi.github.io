@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ludi Cogito Studio · applis Android Pure et jeux</title>
+<meta name="description" content="Ludi Cogito Studio, développeur indépendant d'applis et de jeux Android. Les applis Pure n'affichent aucune publicité et n'envoient rien sur vous.">
+<meta name="theme-color" content="#2b5640">
+<link rel="icon" href="../../assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/big-shoulders-stencil-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Polices auto-hébergées, toutes deux sous SIL Open Font License 1.1 :
+   - Big Shoulders Stencil Display (Patric King / XXIX), pochoir des étiquettes et des titres.
+   - Barlow (Jeremy Tribby), grotesque de signalétique pour le texte courant. */
+@font-face{font-family:"Big Shoulders Stencil";src:url(fonts/big-shoulders-stencil-display-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Big Shoulders Stencil";src:url(fonts/big-shoulders-stencil-display-latin-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Barlow;src:url(fonts/barlow-400-latin.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Barlow;src:url(fonts/barlow-400-latin-ext.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Barlow;src:url(fonts/barlow-500-latin.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Barlow;src:url(fonts/barlow-500-latin-ext.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Barlow;src:url(fonts/barlow-600-latin.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Barlow;src:url(fonts/barlow-600-latin-ext.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* Un seul état : un panneau peint au mur de l'atelier, sous la lumière des tubes. Pas de thème sombre. */
+:root{
+  color-scheme:light;
+  --p:24px;                 /* pas des perforations : toute la mise en page s'y aligne */
+  --r:3.4px;                /* rayon d'un trou */
+  --board:#2b5640;          /* vert machine-outil */
+  --board-hi:#33624a;
+  --hole:#0b1a12;
+  --sil:rgba(4,18,10,.46);--sil-solid:#04120a;  /* silhouette peinte, plus sombre, laisse voir les trous */
+  --paint:#eef2ec;          /* peinture blanche des pochoirs */
+  --paint-2:#cfdccf;
+  --zinc-1:#eef1ee;--zinc-2:#aab3ad;--zinc-3:#6f7a73;
+  --alu:#d5dad5;--alu-ink:#16271d;
+  --wood:#b07f4c;--wood-ink:#22160c;
+  --fibre:#7a4f2e;          /* Isorel brut, panneau des jeux */
+  --fibre-sil:rgba(36,16,4,.42);
+  --steel:#222826;--steel-ink:#dbe2dd;
+  --hot:#ff8a3d;            /* orange sécurité : réservé à l'élément actif */
+  --hot-deep:#ff7424;
+  --stencil:"Big Shoulders Stencil",Barlow,sans-serif;
+  --text:Barlow,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--zinc-3) var(--steel)}
+body{margin:0;background:var(--board);color:var(--paint);font:400 17px/1.5 var(--text)}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1.5px}
+a:hover{color:var(--hot)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:2px}
+::selection{background:var(--hot);color:#1a0e04}
+h1,h2,h3,h4,p,ul{margin:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- La grille des trous ---------- */
+.perf{
+  background-color:var(--board);
+  background-image:
+    radial-gradient(circle at 50% calc(50% + 1px), rgba(255,255,255,.13) var(--r), transparent calc(var(--r) + .7px)),
+    radial-gradient(circle at 50% 50%, var(--hole) var(--r), transparent calc(var(--r) + .7px));
+  background-size:var(--p) var(--p);
+  background-position:center top;
+}
+.rack{
+  --n:15;
+  width:calc(var(--n) * var(--p));
+  margin-inline:auto;
+  display:grid;
+  grid-template-columns:repeat(var(--n), var(--p));
+}
+@supports (width:round(down,10px,3px)){
+  .rack{width:calc(round(down, 100% - 2 * var(--p), 2 * var(--p)) + var(--p));grid-template-columns:repeat(auto-fill, var(--p))}
+}
+
+/* ---------- Tasseau du haut (bois) ---------- */
+.batten{
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='80'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.22' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.13 0 0 0 0 0.04 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='600' height='80' filter='url(%23g)'/%3E%3C/svg%3E"),
+    linear-gradient(#bb8a56,#a57446);
+  color:var(--wood-ink);
+  border-bottom:3px solid #6e4826;
+}
+.batten .rack{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:calc(2.5 * var(--p))}
+.brand{display:flex;align-items:center;gap:10px;font:800 21px/1 var(--stencil);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:var(--wood-ink)}
+.brand img{width:26px;height:26px;border-radius:3px}
+.brand:hover{color:var(--wood-ink)}
+.nav{display:flex;align-items:center;gap:16px;font:600 15px/1 var(--text)}
+.nav a{text-decoration:none}
+.nav a:hover{color:#7a2e00}
+.nav .optional{display:none}
+.switch{font:800 15px/1 var(--stencil);letter-spacing:.08em;color:var(--alu-ink);background:linear-gradient(#e7ebe7,#b9c1bb);border:1px solid #6b5236;border-radius:4px;padding:8px 11px 7px;cursor:pointer}
+.switch:hover{background:var(--hot);color:#1a0e04}
+
+/* ---------- En-tête peint sur le panneau ---------- */
+.head{padding-top:calc(2 * var(--p));padding-bottom:var(--p)}
+.head h1{grid-column:1 / -1;font:900 clamp(46px, 12.6vw, 104px)/.9 var(--stencil);letter-spacing:-.005em;text-transform:uppercase;color:var(--paint);text-wrap:balance}
+.head h1 em{font-style:normal;color:var(--board);padding:0 .08em;box-decoration-break:clone;-webkit-box-decoration-break:clone;
+  background:linear-gradient(var(--paint),var(--paint)) no-repeat 0 var(--em-y,.165em) / 100% .84em}
+.lede{grid-column:1 / -1;margin-top:var(--p);font:500 19px/1.42 var(--text);color:var(--paint);max-width:34ch;
+  /* la phrase est peinte sur une latte vissée, sans trous, pour rester lisible */
+  background:var(--board);box-shadow:0 0 0 10px var(--board);border-radius:2px}
+.cta-row{grid-column:1 / -1;margin-top:calc(1.5 * var(--p));display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+
+/* plaque d'aluminium estampée : l'action principale */
+.tag{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:calc(2 * var(--p));padding:0 26px 0 22px;
+  font:800 22px/1 var(--stencil);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--alu-ink);
+  background:var(--alu);border-radius:6px;box-shadow:0 6px 12px -4px rgba(0,0,0,.45);
+  transition:background-color .2s,color .2s}
+.tag svg{width:20px;height:20px}
+.tag:hover,.tag:focus-visible{background:var(--hot-deep);color:#1a0e04}
+.tag:focus-visible{outline-color:var(--paint)}
+.quiet-link{font:600 16px/1.3 var(--text);color:var(--paint)}
+
+/* ---------- Le tableau à outils ---------- */
+.board{padding-bottom:calc(2 * var(--p))}
+.board .rack{row-gap:var(--p)}
+.slot{grid-column:1 / -1;display:grid;grid-template-columns:repeat(auto-fill, var(--p));align-items:start;align-content:start;position:relative}
+.slot > .hang{grid-column:1 / span 5}
+.slot > .label{grid-column:7 / -1;padding-top:calc(1.5 * var(--p))}
+
+.hang{--s:calc(5 * var(--p));position:relative;height:calc(2 * var(--p) - 8px + var(--s) + 10px)}
+.hook{position:absolute;z-index:3;left:50%;top:calc(var(--p) / 2 - 4px);width:8px;margin-left:-4px;height:calc(1.5 * var(--p) + 10px);
+  border-radius:4px;background:linear-gradient(90deg,var(--zinc-3),var(--zinc-1) 45%,var(--zinc-2));box-shadow:1px 2px 2px rgba(0,0,0,.35)}
+.hook::after{content:"";position:absolute;left:50%;bottom:-2px;width:12px;height:12px;margin-left:-6px;border-radius:50%;
+  background:radial-gradient(circle at 38% 35%,#fff 0 1.5px,var(--zinc-1) 2px,var(--zinc-2) 4px,var(--zinc-3) 6px);box-shadow:0 2px 2px rgba(0,0,0,.4)}
+.sil{position:absolute;left:-10px;top:calc(2 * var(--p) - 18px);width:calc(var(--s) + 20px);height:calc(var(--s) + 20px);border-radius:20px;background:var(--sil);
+  box-shadow:0 0 0 1.5px rgba(238,242,236,.2)}
+.plate{position:absolute;z-index:2;left:0;top:calc(2 * var(--p) - 8px);width:var(--s);height:var(--s);transform-origin:50% 15px;
+  filter:drop-shadow(0 7px 7px rgba(0,0,0,.38))}
+.plate img{width:100%;height:100%;border-radius:10px;
+  -webkit-mask:radial-gradient(circle 7px at 50% 15px,#0000 96%,#000);mask:radial-gradient(circle 7px at 50% 15px,#0000 96%,#000)}
+.plate::after{content:"";position:absolute;left:50%;top:15px;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;
+  border:3px solid #c7cec9;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 1px 0 rgba(255,255,255,.5) inset}
+
+.label h3{font:800 30px/1 var(--stencil);letter-spacing:.03em;text-transform:uppercase;color:var(--paint);transition:color .2s}
+.label h3 .pre{font-weight:600;color:var(--paint-2)}
+.label p{margin-top:10px;font-size:16.5px;line-height:1.45;color:var(--paint);max-width:34ch;width:fit-content}
+/* le texte courant est peint sur une latte pleine, sans trous, comme le chapeau */
+.label p,.meta,.ask p{background:var(--board);box-shadow:0 0 0 7px var(--board);border-radius:2px}
+.meta{margin-top:16px;width:fit-content;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font:500 14.5px/1.3 var(--text)}
+.status{font:800 14px/1 var(--stencil);letter-spacing:.12em;text-transform:uppercase;padding:6px 9px 5px;border-radius:3px}
+.status.test{background:var(--paint);color:var(--board)}
+.status.prep{border:2px solid var(--paint-2);color:var(--paint-2);padding:4px 7px 3px}
+.policy.none{color:var(--paint-2)}
+
+/* l'élément actif prend l'orange */
+.slot:hover .label h3,.slot:focus-within .label h3{color:var(--hot)}
+
+/* le geste signature : l'outil se décroche et révèle sa place peinte */
+@keyframes unhook{
+  0%{transform:translateY(0) rotate(0)}
+  14%{transform:translateY(-7px) rotate(-6deg)}
+  34%{transform:translateY(-6px) rotate(4.2deg)}
+  54%{transform:translateY(-5px) rotate(-2.4deg)}
+  74%{transform:translateY(-5px) rotate(1.1deg)}
+  100%{transform:translateY(-5px) rotate(0)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .slot:hover .plate,.slot:focus-within .plate,.slot.tapped .plate{animation:unhook 1.15s cubic-bezier(.16,1,.3,1) both}
+}
+
+/* emplacements vides : la silhouette attend son outil */
+.empty .shape{position:absolute;left:0;top:calc(2 * var(--p) - 8px);width:var(--s);height:var(--s)}
+.empty .shape{overflow:visible}
+.empty .shape .rim{fill:none;stroke:rgba(238,242,236,.24);stroke-width:10;stroke-linejoin:round}
+.empty .shape .paint{fill:var(--sil-solid);stroke:var(--sil-solid);stroke-width:7;stroke-linejoin:round;opacity:.5}
+.empty .hook{height:calc(1.5 * var(--p) + 4px)}
+
+/* ---------- Plaque de règlement vissée ---------- */
+.rules{grid-column:1 / -1;position:relative;color:var(--alu-ink);padding:calc(var(--p) - 2px) calc(var(--p) - 2px) var(--p);border-radius:5px;
+  background:var(--alu);box-shadow:0 10px 16px -8px rgba(0,0,0,.5)}
+.rules h2{font:900 26px/1 var(--stencil);letter-spacing:.06em;text-transform:uppercase;padding-bottom:12px;border-bottom:3px solid var(--alu-ink);text-wrap:balance}
+.rules ol{list-style:none;margin:0;padding:0}
+.rules li{padding:14px 0 12px;border-bottom:1.5px solid rgba(22,39,29,.35)}
+.rules li:last-child{border-bottom:0;padding-bottom:0}
+.rules h3{font:600 18px/1.25 var(--text)}
+.rules p{margin-top:3px;font-size:15.5px;line-height:1.4;color:#2a3d31}
+.screw{position:absolute;width:12px;height:12px;border-radius:50%;
+  background:linear-gradient(var(--a,35deg),transparent 42%,#3f4843 42% 58%,transparent 58%) #a7b0aa}
+.screw.tl{left:8px;top:8px}.screw.tr{right:8px;top:8px;--a:110deg}.screw.bl{left:8px;bottom:8px;--a:160deg}.screw.br{right:8px;bottom:8px;--a:70deg}
+
+/* ---------- Tasseau intermédiaire et captures ---------- */
+.rail{height:calc(var(--p) - 4px);margin-top:calc(var(--p) / 2);grid-column:1 / -1;border-radius:3px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='40'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.3' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.13 0 0 0 0 0.04 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='600' height='40' filter='url(%23g)'/%3E%3C/svg%3E"),linear-gradient(#c08f5a,#9a6a3e);
+  box-shadow:0 6px 10px -4px rgba(0,0,0,.5)}
+.work{padding-bottom:calc(2 * var(--p))}
+.work .rack{row-gap:0;grid-template-rows:auto 1fr}
+.work h2,.games h2{grid-column:1 / -1;font:900 clamp(38px, 8vw, 64px)/.95 var(--stencil);text-transform:uppercase;color:var(--paint);text-wrap:balance}
+.work .intro{grid-column:1 / -1;padding-top:calc(var(--p) / 2)}
+.strip{grid-column:1 / -1;display:grid;grid-auto-flow:column;grid-auto-columns:calc(6 * var(--p));gap:var(--p);overflow-x:auto;scroll-snap-type:x mandatory;
+  margin-top:calc(var(--p) / 2);padding-bottom:12px;scrollbar-width:thin}
+.shot{margin:0;scroll-snap-align:start;position:relative;padding-top:calc(var(--p) / 2 + 8px)}
+.shot::before{content:"";position:absolute;z-index:2;left:50%;top:0;width:44px;height:28px;margin-left:-22px;border-radius:4px 4px 6px 6px;
+  background:linear-gradient(#2a2f2c,#121614);box-shadow:0 3px 4px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.2) inset}
+.shot::after{content:"";position:absolute;z-index:3;left:50%;top:-10px;width:30px;height:16px;margin-left:-15px;border:3px solid #c3cbc6;border-bottom:0;border-radius:14px 14px 0 0}
+.shot img{width:100%;height:auto;aspect-ratio:1/2;object-fit:cover;border-radius:12px;background:#0d1a13;box-shadow:0 12px 18px -8px rgba(0,0,0,.6)}
+.shot figcaption{margin-top:12px;font:800 18px/1.1 var(--stencil);letter-spacing:.05em;text-transform:uppercase;color:var(--paint)}
+.ask{margin-top:calc(1.5 * var(--p));display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.ask p{max-width:32ch;font-size:16.5px;color:var(--paint)}
+
+/* ---------- Panneau des jeux (Isorel) ---------- */
+.games{--hot:#ffa36b;--sil-solid:#240f03;--board:var(--fibre);--sil:var(--fibre-sil);--hole:#1e0f05;padding-top:calc(2 * var(--p));padding-bottom:calc(2 * var(--p));border-top:4px solid #4a2e17}
+.games .rack{row-gap:var(--p)}
+.games .sub{grid-column:1 / -1;margin-top:14px;max-width:32ch;font-size:17px;background:var(--fibre);box-shadow:0 0 0 8px var(--fibre);justify-self:start}
+.games .slot .status.test{color:var(--fibre)}
+.games .head-col{grid-column:1 / -1}
+
+/* ---------- Pied : la servante en tôle ---------- */
+footer{background:var(--steel);color:var(--steel-ink);padding:calc(2 * var(--p)) 0 var(--p);border-top:6px solid #121614}
+footer .rack{row-gap:calc(1.5 * var(--p))}
+.f-col{grid-column:1 / -1}
+footer .brand{color:var(--steel-ink);margin-bottom:14px}
+footer .brand:hover{color:var(--hot)}
+footer p{max-width:38ch;font-size:16px}
+footer h4{font:800 17px/1 var(--stencil);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px;color:#fff}
+footer ul{list-style:none;padding:0;display:grid;gap:7px;font-size:15.5px}
+.legal{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:6px 24px;padding-top:var(--p);border-top:1px solid #3a423e;font-size:13.5px;color:#a9b4ae}
+
+/* ---------- Tablette ---------- */
+@media (min-width:900px){
+  .rack,.rack{width:calc(33 * var(--p));grid-template-columns:repeat(33, var(--p))}
+  .nav .optional{display:inline}
+  .head h1{grid-column:1 / span 30}
+  .lede{grid-column:1 / span 18}
+  .slot{grid-column:span 16}
+  .slot:nth-of-type(odd){grid-column:1 / span 16}
+  .slot:nth-of-type(even){grid-column:18 / span 16}
+  .rules{grid-column:1 / -1}
+  .work h2{grid-column:1 / span 12}
+  .work .intro{grid-column:1 / span 12}
+  .work .intro{align-self:start;grid-row:2;padding-top:calc(1.5 * var(--p))}
+  .strip{grid-column:14 / -1;grid-row:1 / span 2;margin-top:0;overflow:visible;grid-auto-columns:calc(6 * var(--p))}
+  .games h2,.games .head-col{grid-column:1 / span 11}
+  .games .slot{grid-column:span 10}
+  .games .slot:nth-of-type(odd){grid-column:13 / span 10}
+  .games .slot:nth-of-type(even){grid-column:24 / span 10}
+  .games .slot > .hang{grid-column:1 / span 5}
+  .games .slot > .label{grid-column:1 / -1;padding-top:12px}
+  .f-col.about{grid-column:1 / span 13}
+  .f-col.pol{grid-column:15 / span 9}
+  .f-col.con{grid-column:25 / -1}
+}
+/* ---------- Bureau : 41 colonnes de trous ---------- */
+@media (min-width:1180px){
+  :root{--p:clamp(26px, calc((100vw - 64px) / 41), 32px);--r:3.8px}
+  .rack{width:calc(41 * var(--p));grid-template-columns:repeat(41, var(--p))}
+  .batten .rack{min-height:calc(2 * var(--p))}
+  .head{padding-top:calc(1.5 * var(--p))}
+  .head h1{grid-column:2 / span 34;font-size:min(112px, calc(3.4 * var(--p)))}
+  .lede{grid-column:2 / span 17;font-size:20px}
+  .cta-row{grid-column:2 / span 30}
+  .batten .rack{padding-inline:var(--p)}
+  .nav{gap:24px}
+  /* rang 1 : les deux outils en test et la plaque de règlement */
+  .slot.big{grid-column:span 13}
+  .slot.w{grid-column:2 / span 13}
+  .slot.c{grid-column:16 / span 13}
+  .rules{grid-column:30 / span 11;grid-row:1 / span 1;align-self:start;margin-top:calc(var(--p) / 2)}
+  .slot.big > .label{grid-column:7 / -1}
+  /* rang 2 : les quatre en préparation */
+  .slot.small{grid-column:span 9}
+  .slot.b{grid-column:2 / span 9}
+  .slot.l{grid-column:12 / span 9}
+  .slot.pdf{grid-column:22 / span 9}
+  .slot.cam{grid-column:32 / span 9}
+  .slot.small > .hang{grid-column:1 / span 5}
+  .slot.small > .label{grid-column:1 / -1;padding-top:14px}
+  .rail{grid-column:2 / span 39}
+  .work h2{grid-column:2 / span 12}
+  .work .intro{grid-column:2 / span 12}
+  .strip{grid-column:16 / span 25;grid-auto-columns:calc(7 * var(--p))}
+  .games h2,.games .head-col{grid-column:2 / span 12}
+  .games .slot:nth-of-type(odd){grid-column:16 / span 11}
+  .games .slot:nth-of-type(even){grid-column:29 / span 11}
+  .f-col.about{grid-column:2 / span 14}
+  .f-col.pol{grid-column:18 / span 10}
+  .f-col.con{grid-column:30 / -1}
+  .legal{grid-column:2 / span 39}
+}
+</style>
+</head>
+<body>
+
+<header class="batten">
+  <div class="rack">
+    <a class="brand" href="#top"><img src="../../assets/logo/ludicogito.svg" alt="" width="26" height="26">Ludi Cogito Studio</a>
+    <nav class="nav" aria-label="Sections" data-en-aria="Sections">
+      <a class="optional" href="#pure" data-en="Pure apps">Applis Pure</a>
+      <a href="#jeux" data-en="Games">Jeux</a>
+      <a href="#contact" data-en="Contact">Contact</a>
+      <button class="switch" type="button" data-lang-toggle>EN</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="perf">
+    <section class="head" aria-labelledby="titre">
+      <div class="rack">
+        <h1 id="titre" data-en="Each tool does <em>one thing</em>, and does it well.">Chaque outil fait <em>une chose</em>, et la fait bien.</h1>
+        <p class="lede" data-en="Pure apps show no ads and send nothing about you. Pro is a one-time purchase that stays yours.">Les applis Pure n'affichent aucune publicité et n'envoient rien sur vous. La version Pro s'achète une fois, pour toujours.</p>
+        <div class="cta-row">
+          <a class="tag" href="mailto:contact@ludicogito.com?subject=Devenir%20testeur" data-en-href="mailto:contact@ludicogito.com?subject=Become%20a%20tester">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+            <span data-en="Become a tester">Devenir testeur</span>
+          </a>
+          <a class="quiet-link" href="#pure" data-en="See the apps">Voir les applis</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="board" id="pure" aria-labelledby="gamme">
+      <h2 class="sr-only" id="gamme" data-en="The Pure range">La gamme Pure</h2>
+      <div class="rack">
+
+        <article class="slot big w">
+          <div class="hang"><span class="sil"></span><span class="hook"></span><div class="plate"><img src="../../assets/img/wifi.webp" alt="" width="256" height="256"></div></div>
+          <div class="label">
+            <h3><span class="pre">Pure</span> WiFi Scanner</h3>
+            <p data-en="Who's on your Wi-Fi? Devices, channels, ping, ports and network security audit.">Qui est sur votre Wi-Fi&nbsp;? Appareils, canaux, ping, ports et audit du réseau.</p>
+            <div class="meta"><span class="status test" data-en="In testing">En test</span><a class="policy" href="../../WifiScanner/privacy/" data-en="Privacy policy">Politique de confidentialité</a></div>
+          </div>
+        </article>
+
+        <article class="slot big c">
+          <div class="hang"><span class="sil"></span><span class="hook"></span><div class="plate"><img src="../../assets/img/call.webp" alt="" width="256" height="256"></div></div>
+          <div class="label">
+            <h3><span class="pre">Pure</span> Call Recorder</h3>
+            <p data-en="Your calls recorded automatically, sorted and easy to find.">Vos appels enregistrés automatiquement et faciles à retrouver.</p>
+            <div class="meta"><span class="status test" data-en="In testing">En test</span><a class="policy" href="../../CallRecorder/privacy/" data-en="Privacy policy">Politique de confidentialité</a></div>
+          </div>
+        </article>
+
+        <aside class="rules" aria-labelledby="regles">
+          <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+          <h2 id="regles" data-en="Pure range rules">Règlement de la gamme Pure</h2>
+          <ol>
+            <li><h3 data-en="Your data stays on your phone">Vos données restent sur votre téléphone</h3><p data-en="No account to create. Nothing about you is sent.">Pas de compte à créer. Rien sur vous n'est envoyé.</p></li>
+            <li><h3 data-en="No ads">Aucune publicité</h3><p data-en="No banners, no videos.">Ni bannière ni vidéo.</p></li>
+            <li><h3 data-en="Pro, paid once">Pro en achat unique</h3><p data-en="Pay once, no subscription.">Vous payez une fois, sans abonnement.</p></li>
+          </ol>
+        </aside>
+
+        <article class="slot small b empty">
+          <div class="hang"><span class="hook"></span>
+            <svg class="shape" viewBox="0 0 160 160" aria-hidden="true"><defs><g id="sh-scan"><path d="M22 22h40v14H36v26H22zM98 22h40v40h-14V36H98zM22 98h14v26h26v14H22zM124 98h14v40H98v-14h26z"/><rect x="34" y="73" width="92" height="14" rx="3"/></g><mask id="mk-scan" maskUnits="userSpaceOnUse" x="-30" y="-30" width="220" height="220"><rect x="-30" y="-30" width="220" height="220" fill="#fff"/><use href="#sh-scan" fill="#000" stroke="#000" stroke-width="7" stroke-linejoin="round"/></mask></defs><use class="rim" href="#sh-scan" mask="url(#mk-scan)"/><use class="paint" href="#sh-scan"/></svg>
+          </div>
+          <div class="label">
+            <h3><span class="pre">Pure</span> Barcode Scanner</h3>
+            <p data-en="QR codes and barcodes scanned in one move, content checked before it opens.">QR codes et codes-barres scannés en un geste, contenu vérifié avant de l'ouvrir.</p>
+            <div class="meta"><span class="status prep" data-en="In the works">En préparation</span><a class="policy" href="../../PureBarcodeScanner/privacy/" data-en="Privacy policy">Politique de confidentialité</a></div>
+          </div>
+        </article>
+
+        <article class="slot small l empty">
+          <div class="hang"><span class="hook"></span>
+            <svg class="shape" viewBox="0 0 160 160" aria-hidden="true"><defs><g id="sh-level"><path fill-rule="evenodd" d="M44 52h72a28 28 0 0 1 0 56H44a28 28 0 0 1 0-56zm4 14a14 14 0 0 0 0 28h64a14 14 0 0 0 0-28z"/><rect x="58" y="62" width="9" height="36" rx="4"/><rect x="93" y="62" width="9" height="36" rx="4"/><ellipse cx="80" cy="80" rx="10" ry="8"/></g><mask id="mk-level" maskUnits="userSpaceOnUse" x="-30" y="-30" width="220" height="220"><rect x="-30" y="-30" width="220" height="220" fill="#fff"/><use href="#sh-level" fill="#000" stroke="#000" stroke-width="7" stroke-linejoin="round"/></mask></defs><use class="rim" href="#sh-level" mask="url(#mk-level)"/><use class="paint" href="#sh-level"/></svg>
+          </div>
+          <div class="label">
+            <h3><span class="pre">Pure</span> Bubble Level</h3>
+            <p data-en="Accurate bubble level and inclinometer. Surface, wall and plumb.">Niveau à bulle et inclinomètre précis. Surface, mur et aplomb.</p>
+            <div class="meta"><span class="status prep" data-en="In the works">En préparation</span><a class="policy" href="../../BubbleLevel/privacy/" data-en="Privacy policy">Politique de confidentialité</a></div>
+          </div>
+        </article>
+
+        <article class="slot small pdf empty">
+          <div class="hang"><span class="hook"></span>
+            <svg class="shape" viewBox="0 0 160 160" aria-hidden="true"><defs><g id="sh-pdf"><path fill-rule="evenodd" d="M36 8h62l38 38v102a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z"/></g><mask id="mk-pdf" maskUnits="userSpaceOnUse" x="-30" y="-30" width="220" height="220"><rect x="-30" y="-30" width="220" height="220" fill="#fff"/><use href="#sh-pdf" fill="#000" stroke="#000" stroke-width="7" stroke-linejoin="round"/></mask></defs><use class="rim" href="#sh-pdf" mask="url(#mk-pdf)"/><use class="paint" href="#sh-pdf"/></svg>
+          </div>
+          <div class="label">
+            <h3><span class="pre">Pure</span> PDF Reader</h3>
+            <p data-en="Read, search, bookmark and sign your PDFs.">Lisez, cherchez, marquez et signez vos PDF.</p>
+            <div class="meta"><span class="status prep" data-en="In the works">En préparation</span><a class="policy" href="../../PurePDFReader/privacy/" data-en="Privacy policy">Politique de confidentialité</a></div>
+          </div>
+        </article>
+
+        <article class="slot small cam empty">
+          <div class="hang"><span class="hook"></span>
+            <svg class="shape" viewBox="0 0 160 160" aria-hidden="true"><defs><g id="sh-cam"><path fill-rule="evenodd" d="M58 34l10-14h24l10 14h36a10 10 0 0 1 10 10v84a10 10 0 0 1-10 10H22a10 10 0 0 1-10-10V44a10 10 0 0 1 10-10zM80 56a30 30 0 1 0 0 60 30 30 0 0 0 0-60zm0 12a18 18 0 1 1 0 36 18 18 0 0 1 0-36z"/></g><mask id="mk-cam" maskUnits="userSpaceOnUse" x="-30" y="-30" width="220" height="220"><rect x="-30" y="-30" width="220" height="220" fill="#fff"/><use href="#sh-cam" fill="#000" stroke="#000" stroke-width="7" stroke-linejoin="round"/></mask></defs><use class="rim" href="#sh-cam" mask="url(#mk-cam)"/><use class="paint" href="#sh-cam"/></svg>
+          </div>
+          <div class="label">
+            <h3><span class="pre">Pure</span> Camera Scanner</h3>
+            <p data-en="Scan your documents with the camera.">Numérisez vos documents avec l'appareil photo.</p>
+            <div class="meta"><span class="status prep" data-en="In the works">En préparation</span><span class="policy none" data-en="Policy coming">Politique à venir</span></div>
+          </div>
+        </article>
+
+        <div class="rail" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="work" aria-labelledby="oeuvre">
+      <div class="rack">
+        <h2 id="oeuvre" data-en="The apps as they are">Les applis telles qu'elles sont</h2>
+        <div class="strip" tabindex="0" aria-label="Captures d'écran" data-en-aria="Screenshots">
+          <figure class="shot"><img src="../../assets/img/captures/wifi-appareils-fr.webp" data-en-src="../../assets/img/captures/wifi-appareils-en.webp" alt="Pure WiFi Scanner&nbsp;: liste des appareils du réseau" data-en-alt="Pure WiFi Scanner: list of devices on the network" width="432" height="864" loading="lazy"><figcaption>Pure WiFi Scanner</figcaption></figure>
+          <figure class="shot"><img src="../../assets/img/captures/appels-liste-fr.webp" data-en-src="../../assets/img/captures/appels-liste-en.webp" alt="Pure Call Recorder&nbsp;: liste des appels enregistrés" data-en-alt="Pure Call Recorder: list of recorded calls" width="432" height="864" loading="lazy"><figcaption>Pure Call Recorder</figcaption></figure>
+          <figure class="shot"><img src="../../assets/img/captures/niveau-fr.webp" data-en-src="../../assets/img/captures/niveau-en.webp" alt="Pure Bubble Level&nbsp;: niveau en mode surface" data-en-alt="Pure Bubble Level: surface mode" width="432" height="864" loading="lazy"><figcaption>Pure Bubble Level</figcaption></figure>
+        </div>
+        <div class="intro">
+          <div class="ask">
+            <p data-en="These are the real screens of the current builds, in this page's language.">Ce sont les vrais écrans des versions en cours, dans la langue de cette page.</p>
+            <a class="tag" href="mailto:contact@ludicogito.com?subject=Devenir%20testeur" data-en-href="mailto:contact@ludicogito.com?subject=Become%20a%20tester">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+              <span data-en="Become a tester">Devenir testeur</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="games perf" id="jeux" aria-labelledby="jouer">
+    <div class="rack">
+      <div class="head-col">
+        <h2 id="jouer" data-en="And to play…">Et pour jouer…</h2>
+        <p class="sub" data-en="For a few minutes' break or an evening with friends.">Pour une pause de quelques minutes ou une soirée entre amis.</p>
+      </div>
+      <article class="slot">
+        <div class="hang"><span class="sil"></span><span class="hook"></span><div class="plate"><img src="../../assets/img/quizz.webp" alt="Icône de Quizz Insolite" data-en-alt="Quizz Insolite icon" width="256" height="256"></div></div>
+        <div class="label">
+          <h3>Quizz Insolite</h3>
+          <p data-en="Strange questions, all true. Answer by how sure you are, then challenge your friends.">Des questions étranges, toutes vraies. Réponds selon ton degré de certitude, puis défie tes amis.</p>
+          <div class="meta"><span class="status test" data-en="In testing">En test</span><a class="policy" href="../../QuizzInsolite/privacy/" data-en="Privacy policy">Politique de confidentialité</a></div>
+        </div>
+      </article>
+      <article class="slot empty">
+        <div class="hang"><span class="hook"></span>
+            <svg class="shape" viewBox="0 0 160 160" aria-hidden="true"><defs><g id="sh-tornado"><ellipse cx="80" cy="26" rx="62" ry="13"/><ellipse cx="80" cy="54" rx="48" ry="12"/><ellipse cx="80" cy="80" rx="36" ry="11"/><ellipse cx="80" cy="104" rx="25" ry="9"/><ellipse cx="80" cy="125" rx="15" ry="7"/><ellipse cx="80" cy="143" rx="8" ry="5"/></g><mask id="mk-tornado" maskUnits="userSpaceOnUse" x="-30" y="-30" width="220" height="220"><rect x="-30" y="-30" width="220" height="220" fill="#fff"/><use href="#sh-tornado" fill="#000" stroke="#000" stroke-width="7" stroke-linejoin="round"/></mask></defs><use class="rim" href="#sh-tornado" mask="url(#mk-tornado)"/><use class="paint" href="#sh-tornado"/></svg>
+          </div>
+        <div class="label">
+          <h3>Tornade Urbaine</h3>
+          <p data-en="Steer a small tornado through a toy city and swallow everything smaller than you to grow.">Pilote une petite tornade dans une ville jouet et aspire tout ce qui est plus petit que toi pour grossir.</p>
+          <div class="meta"><span class="status prep" data-en="In the works">En préparation</span><a class="policy" href="../../UrbanTornade/privacy/" data-en="Privacy policy">Politique de confidentialité</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="rack">
+    <div class="f-col about">
+      <a class="brand" href="#top"><img src="../../assets/logo/ludicogito.svg" alt="" width="26" height="26">Ludi Cogito Studio</a>
+      <p data-en="Independent developer of Android apps and games. A question, a bug, an idea? Write to me.">Développeur indépendant d'applis et de jeux Android. Une question, un bug, une idée&nbsp;? Écrivez-moi.</p>
+    </div>
+    <div class="f-col pol">
+      <h4 data-en="Privacy">Confidentialité</h4>
+      <ul>
+        <li><a href="../../WifiScanner/privacy/">Pure WiFi Scanner</a></li>
+        <li><a href="../../CallRecorder/privacy/">Pure Call Recorder</a></li>
+        <li><a href="../../BubbleLevel/privacy/">Pure Bubble Level</a></li>
+        <li><a href="../../PureBarcodeScanner/privacy/">Pure Barcode Scanner</a></li>
+        <li><a href="../../QuizzInsolite/privacy/">Quizz Insolite</a></li>
+        <li><a href="../../UrbanTornade/privacy/">Tornade Urbaine</a></li>
+        <li><a href="../../PurePDFReader/privacy/">Pure PDF Reader</a></li>
+      </ul>
+    </div>
+    <div class="f-col con">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:contact@ludicogito.com">contact@ludicogito.com</a></li>
+        <li data-en="This site sets no cookies.">Ce site ne dépose aucun cookie.</li>
+      </ul>
+    </div>
+    <div class="legal">
+      <span>© 2026 Ludi Cogito Studio</span>
+      <span data-en="Google Play and the Google Play logo are trademarks of Google LLC.">Google Play et le logo Google Play sont des marques de Google LLC.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/langue.js"></script>
+<script>
+// Au toucher, l'outil se décroche une fois (le survol souris passe par le CSS).
+for (const slot of document.querySelectorAll('.slot')) {
+  slot.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse') return;
+    slot.classList.remove('tapped'); void slot.offsetWidth; slot.classList.add('tapped');
+  });
+  slot.addEventListener('animationend', () => slot.classList.remove('tapped'));
+}
+</script>
+</body>
+</html>
