@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources LGPL de Pure File Converter</title>
+<style>
+  :root { color-scheme: light dark; --bg: #fffdf6; --fg: #2a2620; --muted: #6b645a; --link: #3150c9; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #1d1b18; --fg: #ece6da; --muted: #a9a195; --link: #9fb3ff; } }
+  body { background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, sans-serif; margin: 0; padding: 24px 16px 48px; }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 1.6em; line-height: 1.25; }
+  h2 { margin-top: 2em; border-top: 1px solid color-mix(in srgb, var(--fg) 15%, transparent); padding-top: 1em; }
+  a { color: var(--link); }
+  code { font-size: 0.9em; overflow-wrap: anywhere; }
+  .table { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95em; }
+  th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid color-mix(in srgb, var(--fg) 15%, transparent); }
+  .muted { color: var(--muted); }
+</style>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png">
+</head>
+<body>
+<main>
+<h1>Open source libraries in Pure File Converter (LGPL)</h1>
+<p>Pure File Converter uses two libraries under the GNU Lesser General Public License: LAME (MP3 encoding) and LibRaw (camera RAW decoding). Their source code is used unmodified. You can download it below, together with the files used to build it into the app. The full license texts are in the app, under Settings, Open source licenses.</p>
+<h2>Downloads (version 1.0.0)</h2>
+<div class="table">
+<table>
+<tr><th>File</th><th>Contents</th><th>License</th></tr>
+<tr><td><a href="lame-3.100.tar.gz">lame-3.100.tar.gz</a></td><td>LAME 3.100, official source archive, unmodified</td><td>LGPL 2.0 or later</td></tr>
+<tr><td><a href="LibRaw-0.21.4.tar.gz">LibRaw-0.21.4.tar.gz</a></td><td>LibRaw 0.21.4, official source archive, unmodified</td><td>LGPL 2.1 (chosen from LGPL 2.1 / CDDL 1.0)</td></tr>
+<tr><td><a href="pure-file-converter-1.0.0-native-build.tar.gz">pure-file-converter-1.0.0-native-build.tar.gz</a></td><td>Build files: CMake files, LAME <code>config.h</code>, download scripts, JNI bridges, build notes</td><td>—</td></tr>
+</table>
+</div>
+<p>SHA-256:</p>
+<ul>
+<li><code>lame-3.100.tar.gz</code>: <code>ddfe36cab873794038ae2c1210557ad34857a4b6bdc515785d1da9e175b1da1e</code></li>
+<li><code>LibRaw-0.21.4.tar.gz</code>: <code>6be43f19397e43214ff56aab056bf3ff4925ca14012ce5a1538a172406a09e63</code></li>
+<li><code>pure-file-converter-1.0.0-native-build.tar.gz</code>: <code>2e529b9f3c6fe598fb50f18a25703397f67aa40f38d98278ea17e6262658e241</code></li>
+</ul>
+<p>Original sources: <a href="https://downloads.sourceforge.net/project/lame/lame/3.100/lame-3.100.tar.gz">LAME on SourceForge</a>, <a href="https://www.libraw.org/data/LibRaw-0.21.4.tar.gz">LibRaw.org</a>.</p>
+<h2>How they are built</h2>
+<p>Android NDK 28.2.13676358, CMake 3.22.1, four ABIs (arm64-v8a, armeabi-v7a, x86_64, x86), <code>ANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON</code>, <code>ANDROID_STL=c++_shared</code>, RelWithDebInfo build type. Each library is a separate shared file in the APK (<code>libmp3lame.so</code>, <code>libraw.so</code>), loaded by name. The app's own code calls them only through their public API (<code>lame.h</code>, <code>libraw.h</code>). The LAME mpglib decoder and the LibRaw GPL demosaic packs are not built.</p>
+<h2>Replacing a library</h2>
+<p>You may replace <code>libmp3lame.so</code> or <code>libraw.so</code> with a compatible version that has the same public API:</p>
+<ol>
+<li>Unzip the APK.</li>
+<li>Replace <code>lib/&lt;abi&gt;/libraw.so</code> (or <code>libmp3lame.so</code>) with your version, under the same name.</li>
+<li>Re-zip, then align: <code>zipalign -P 16 -f 4 app.apk app-aligned.apk</code></li>
+<li>Sign with your own key: <code>apksigner sign --ks &lt;your-keystore&gt; app-aligned.apk</code></li>
+</ol>
+<p>The app's terms do not forbid the reverse engineering needed for this.</p>
+<h2>Written offer</h2>
+<p>On request to contact@ludicogito.com, we provide the corresponding source code for 3 years from the publication of each version of the app.</p>
+
+<h1 lang="fr">Bibliothèques libres de Pure File Converter (LGPL)</h1>
+<div lang="fr">
+<p>Pure File Converter utilise deux bibliothèques sous licence GNU Lesser General Public License : LAME (encodage MP3) et LibRaw (décodage des fichiers RAW d'appareils photo). Leur code source est utilisé sans modification. Vous pouvez le télécharger ci-dessus, avec les fichiers qui servent à le compiler dans l'appli. Les textes complets des licences sont dans l'appli, dans Réglages, Licences open source.</p>
+<h2>Téléchargements (version 1.0.0)</h2>
+<ul>
+<li><a href="lame-3.100.tar.gz">lame-3.100.tar.gz</a> : LAME 3.100, archive officielle non modifiée, LGPL 2.0 ou ultérieure.</li>
+<li><a href="LibRaw-0.21.4.tar.gz">LibRaw-0.21.4.tar.gz</a> : LibRaw 0.21.4, archive officielle non modifiée, LGPL 2.1 (choisie parmi LGPL 2.1 / CDDL 1.0).</li>
+<li><a href="pure-file-converter-1.0.0-native-build.tar.gz">pure-file-converter-1.0.0-native-build.tar.gz</a> : fichiers de compilation (CMake, <code>config.h</code> de LAME, scripts de téléchargement, ponts JNI, notes de compilation).</li>
+</ul>
+<p class="muted">Les empreintes SHA-256 sont données dans la partie anglaise.</p>
+<h2>Compilation</h2>
+<p>NDK Android 28.2.13676358, CMake 3.22.1, quatre ABI (arm64-v8a, armeabi-v7a, x86_64, x86), <code>ANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON</code>, <code>ANDROID_STL=c++_shared</code>, type RelWithDebInfo. Chaque bibliothèque est un fichier partagé distinct dans l'APK (<code>libmp3lame.so</code>, <code>libraw.so</code>), chargé par son nom. Le code de l'appli ne les appelle que par leur API publique (<code>lame.h</code>, <code>libraw.h</code>). Le décodeur mpglib de LAME et les modules de dématriçage GPL de LibRaw ne sont pas compilés.</p>
+<h2>Remplacer une bibliothèque</h2>
+<p>Vous pouvez remplacer <code>libmp3lame.so</code> ou <code>libraw.so</code> par une version compatible, avec la même API publique :</p>
+<ol>
+<li>Dézipper l'APK.</li>
+<li>Remplacer <code>lib/&lt;abi&gt;/libraw.so</code> (ou <code>libmp3lame.so</code>) par votre version, sous le même nom.</li>
+<li>Rezipper, puis aligner : <code>zipalign -P 16 -f 4 app.apk app-aligned.apk</code></li>
+<li>Signer avec votre propre clé : <code>apksigner sign --ks &lt;votre-keystore&gt; app-aligned.apk</code></li>
+</ol>
+<p>Les conditions d'utilisation de l'appli n'interdisent pas l'ingénierie inverse nécessaire à ce remplacement.</p>
+<h2>Offre écrite</h2>
+<p>Sur demande à contact@ludicogito.com, nous fournissons le code source correspondant pendant 3 ans à compter de la publication de chaque version de l'appli.</p>
+</div>
+</main>
+</body>
+</html>
